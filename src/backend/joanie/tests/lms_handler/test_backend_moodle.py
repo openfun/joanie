@@ -19,6 +19,7 @@ from joanie.lms_handler.backends.moodle import (
     MoodleGetGroupException,
     MoodleGroupCourseCreateException,
     MoodleLMSBackend,
+    MoodleRemoveUserGroupException,
     MoodleUserCreateException,
     MoodleUserUpdateException,
 )
@@ -687,7 +688,8 @@ class MoodleLMSBackendTestCase(TestCase):
                 {
                     "id": 7,
                     "courseid": int(course_id),
-                    "name": enums.MOODLE_CERTIFICATE_GROUP,
+                    "name": enums.MOODLE_CERTIFICATE_GROUP.capitalize(),
+                    "idnumber": enums.MOODLE_CERTIFICATE_GROUP.lower(),
                 },
             ],
         )
@@ -855,6 +857,57 @@ class MoodleLMSBackendTestCase(TestCase):
 
         self.assertIn(
             "Moodle error while adding user 5 to group 12",
+            logs.output[0],
+        )
+
+    @responses.activate(assert_all_requests_are_fired=True)
+    def test_backend_moodle_remove_user_from_group(self):
+        """
+        `remove_user_from_group` should remove the user from the group
+        and return True.
+        """
+        responses.add(
+            responses.POST,
+            self.backend.build_url("core_group_delete_group_members"),
+            match=[
+                responses.matchers.urlencoded_params_matcher(
+                    {
+                        "members[0][userid]": "5",
+                        "members[0][groupid]": "12",
+                    }
+                )
+            ],
+            status=HTTPStatus.OK,
+            body="null",
+        )
+
+        result = self.backend.remove_user_from_group("5", 12)
+
+        self.assertTrue(result)
+
+    @responses.activate(assert_all_requests_are_fired=True)
+    def test_backend_moodle_remove_user_from_group_error(self):
+        """
+        If Moodle returns an error while removing the user from the group,
+        `remove_user_from_group` should log it and raise a `MoodleAddUserGroupException`.
+        """
+        responses.add(
+            responses.POST,
+            self.backend.build_url("core_group_delete_group_members"),
+            status=HTTPStatus.OK,
+            json={
+                "exception": "moodle_exception",
+                "errorcode": "cannotremovemember",
+                "message": "Cannot remove member from group",
+            },
+        )
+
+        with self.assertLogs(level="ERROR") as logs:
+            with self.assertRaises(MoodleRemoveUserGroupException):
+                self.backend.remove_user_from_group("5", 12)
+
+        self.assertIn(
+            "Moodle error while removing user 5 from group 12",
             logs.output[0],
         )
 
