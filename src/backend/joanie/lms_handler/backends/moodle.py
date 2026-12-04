@@ -138,13 +138,16 @@ class MoodleLMSBackend(BaseLMSBackend):
         logger.info("username %s", user.username)
         user_data = {
             "username": user.username,
-            "firstname": user.first_name,
-            "lastname": user.last_name or ".",
+            # "firstname": user.first_name,
+            # "lastname": user.last_name or ".",
+            "firstname" : "John",
+            "lastname": "Doe",
             "email": user.email,
             "auth": settings.MOODLE_AUTH_METHOD,
             "idnumber": user.username,
             "alternatename": user.username,
         }
+        logger.info("user_data: %s", user_data)
         try:
             return self.moodle("core_user_create_users", users=[user_data])[0]
         except (MoodleException, NetworkMoodleException, EmptyResponseException) as e:
@@ -282,7 +285,9 @@ class MoodleLMSBackend(BaseLMSBackend):
     # pylint: disable=too-many-branches
     def set_enrollment(self, enrollment):
         """Activate/deactivate an enrollment."""
+        logger.info("in set enrollment method moodle")
         user_id = self._get_or_create_user_id(enrollment)
+        logger.info("create user in moodle : %s", user_id)
         course_id = self.extract_course_id(enrollment.course_run.resource_link)
         moodle_enrollment = {
             "courseid": course_id,
@@ -292,6 +297,7 @@ class MoodleLMSBackend(BaseLMSBackend):
         try:
             if enrollment.is_active:
                 self.moodle.enrol.manual.enrol_users([moodle_enrollment])
+                logger.info("done enrolling user !")
             else:
                 self.moodle.enrol.manual.unenrol_users([moodle_enrollment])
         except (MoodleException, NetworkMoodleException) as e:

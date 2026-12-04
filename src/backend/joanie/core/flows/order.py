@@ -488,9 +488,11 @@ class OrderFlow:
                 resource_link = self.instance.enrollment.course_run.resource_link
                 backend = LMSHandler.select_lms(resource_link)
                 if backend._is_group_enabled:  # pylint:disable=protected-access
+                    logger.info("In post transition success, add user to group certificate")
                     lms_user_id = backend.get_user(
                         value=self.instance.owner.username
                     ).get("id")
+                    logger.info("found user in moodle %s", lms_user_id)
                     backend._add_user_to_group(  # pylint:disable=protected-access
                         resource_link, lms_user_id, group_name="certificate"
                     )
