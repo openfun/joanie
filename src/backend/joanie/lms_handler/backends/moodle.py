@@ -233,6 +233,25 @@ class MoodleLMSBackend(BaseLMSBackend):
             raise MoodleAddUserGroupException() from e
         return True
 
+    def remove_user_from_group(self, user_id: str, group_id: str):
+        """Remove user from group in Moodle course once the order is withdrawn"""
+        group_user_data = {
+            "userid": user_id,
+            "groupid": group_id,
+        }
+        logger.info("adding user %s to group %s", user_id, group_id)
+        try:
+            self.moodle("core_group_delete_group_members", members=[group_user_data])
+        except (MoodleException, NetworkMoodleException, EmptyResponseException) as e:
+            logger.error(
+                "Moodle error while adding user %s to group %s : %s",
+                user_id,
+                group_id,
+                e,
+            )
+            raise MoodleAddUserGroupException() from e
+        return True
+
     def _get_or_create_user_id(self, enrollment):
         """
         Return the Moodle id of the enrollment's user: find it by username, then by
@@ -280,14 +299,24 @@ class MoodleLMSBackend(BaseLMSBackend):
             group_id = self.create_group_in_course(
                 resource_link=resource_link, name=group_name
             )
-        self.add_user_to_group(user_id=user_id, group_id=group_id)
+        return self.add_user_to_group(user_id=user_id, group_id=group_id)
+
+    def _remove_user_from_group(self, resource_link: str,  user_id: str):
+        """
+        Remove user from a group when the related order of the enrollment is withdrawn
+        """
+        group_id = self.get_course_group_id(resource_link=resource_link)
+        if not group_id:
+            # For older courses in Moodle where group were never initiated
+            return None
+
+        return self.remove_user_from_group(user_id, group_id)
 
     # pylint: disable=too-many-branches
     def set_enrollment(self, enrollment):
         """Activate/deactivate an enrollment."""
         logger.info("in set enrollment method moodle")
         user_id = self._get_or_create_user_id(enrollment)
-        logger.info("create user in moodle : %s", user_id)
         course_id = self.extract_course_id(enrollment.course_run.resource_link)
         moodle_enrollment = {
             "courseid": course_id,
@@ -300,6 +329,7 @@ class MoodleLMSBackend(BaseLMSBackend):
                 logger.info("done enrolling user !")
             else:
                 self.moodle.enrol.manual.unenrol_users([moodle_enrollment])
+                logger.info("unenroll student %s", user_id)
         except (MoodleException, NetworkMoodleException) as e:
             logger.error(
                 "Moodle error while %s user %s (userid: %s, roleid %s, courseid %s): %s: %s",

@@ -387,7 +387,7 @@ class OrderFlow:
                 return
 
     @state.on_success()
-    # ruff: noqa: PLR0912
+    # ruff: noqa: PLR0912, PLR0915
     def _post_transition_success(self, descriptor, source, target, **kwargs):  # pylint: disable=unused-argument, too-many-branches, too-many-locals, too-many-statements
         """Post transition actions"""
         self.instance.save()
@@ -488,7 +488,9 @@ class OrderFlow:
                 resource_link = self.instance.enrollment.course_run.resource_link
                 backend = LMSHandler.select_lms(resource_link)
                 if backend._is_group_enabled:  # pylint:disable=protected-access
-                    logger.info("In post transition success, add user to group certificate")
+                    logger.info(
+                        "In post transition success, add user to group certificate"
+                    )
                     lms_user_id = backend.get_user(
                         value=self.instance.owner.username
                     ).get("id")
@@ -562,6 +564,22 @@ class OrderFlow:
             if self.instance.is_certificate_product:
                 include_organization = False
             send_withdrawal_confirmation(self.instance, include_organization)
+
+        if (
+            source == enums.ORDER_STATE_PENDING_WITHDRAW
+            and target == enums.ORDER_STATE_CANCELED
+            and self.instance.is_certificate_product
+        ):
+            resource_link = self.instance.enrollment.course_run.resource_link
+            backend = LMSHandler.select_lms(resource_link)
+            if backend._is_group_enabled:  # pylint:disable=protected-access
+                logger.info("In post withdrawal of certificate, remove user of group")
+                lms_user_id = backend.get_user(value=self.instance.owner.username).get(
+                    "id"
+                )
+                logger.info("found user in moodle %s", lms_user_id)
+                backend._remove_user_from_group(resource_link, lms_user_id)  # pylint:disable=protected-access
+                logger.info("removed user from group")
 
         # The order withdrawal request has been rejected, the order resumes its normal course
         # It happens for certificate products only
