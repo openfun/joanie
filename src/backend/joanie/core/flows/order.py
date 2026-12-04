@@ -22,6 +22,7 @@ from joanie.core.utils.payment_schedule import (
     has_only_refunded_or_canceled_installments,
     is_installment_to_debit,
 )
+from joanie.lms_handler import LMSHandler
 from joanie.payment import get_payment_backend
 from joanie.payment.backends.base import BasePaymentBackend
 
@@ -386,8 +387,8 @@ class OrderFlow:
                 return
 
     @state.on_success()
-    # ruff: noqa: PLR0912
-    def _post_transition_success(self, descriptor, source, target, **kwargs):  # pylint: disable=unused-argument, too-many-branches
+    # ruff: noqa: PLR0912, PLR0915
+    def _post_transition_success(self, descriptor, source, target, **kwargs):  # pylint: disable=unused-argument, too-many-branches, too-many-locals, too-many-statements
         """Post transition actions"""
         self.instance.save()
         # When an order's subscription is confirmed, we send an email to the user about the
@@ -479,6 +480,24 @@ class OrderFlow:
                 self.instance.enroll_user_to_course_run()
             except Exception as error:
                 capture_exception(error)
+            # Orders for certificate product exclusively, add the student to the group
+            if (
+                self.instance.product.type == enums.PRODUCT_TYPE_CERTIFICATE
+                and not self.instance.course
+            ):
+                resource_link = self.instance.enrollment.course_run.resource_link
+                backend = LMSHandler.select_lms(resource_link)
+                if backend._is_group_enabled:  # pylint:disable=protected-access
+                    logger.info(
+                        "In post transition success, add user to group certificate"
+                    )
+                    lms_user_id = backend.get_user(
+                        value=self.instance.owner.username
+                    ).get("id")
+                    logger.info("found user in moodle %s", lms_user_id)
+                    backend._add_user_to_group(  # pylint:disable=protected-access
+                        resource_link, lms_user_id, group_name="certificate"
+                    )
 
         if self.instance.payment_schedule and target in [
             enums.ORDER_STATE_CANCELED,
@@ -545,6 +564,22 @@ class OrderFlow:
             if self.instance.is_certificate_product:
                 include_organization = False
             send_withdrawal_confirmation(self.instance, include_organization)
+
+        if (
+            source == enums.ORDER_STATE_PENDING_WITHDRAW
+            and target == enums.ORDER_STATE_CANCELED
+            and self.instance.is_certificate_product
+        ):
+            resource_link = self.instance.enrollment.course_run.resource_link
+            backend = LMSHandler.select_lms(resource_link)
+            if backend._is_group_enabled:  # pylint:disable=protected-access
+                logger.info("In post withdrawal of certificate, remove user of group")
+                lms_user_id = backend.get_user(value=self.instance.owner.username).get(
+                    "id"
+                )
+                logger.info("found user in moodle %s", lms_user_id)
+                backend._remove_user_from_group(resource_link, lms_user_id)  # pylint:disable=protected-access
+                logger.info("removed user from group")
 
         # The order withdrawal request has been rejected, the order resumes its normal course
         # It happens for certificate products only

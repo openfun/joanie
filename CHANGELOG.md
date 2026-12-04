@@ -8,11 +8,18 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- Create group and add user for product certificate order
+  in moodle LMS backend
+
 ### Changed
 
 - Transition from error to refused state the installment in
   payment schedule when second attempt fails.
 - Upgrade Node to 24.21.0
+
+
 
 ## [3.6.0] - 2026-11-25
 
