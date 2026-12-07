@@ -13,6 +13,7 @@ and this project adheres to
 - Transition from error to refused state the installment in
   payment schedule when second attempt fails.
 - Upgrade Node to 24.21.0
+- Enlarge organization logo on degree template
 
 ## [3.6.0] - 2026-11-25
 
