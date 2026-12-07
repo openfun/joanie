@@ -130,8 +130,10 @@ body {
 
   .organization__logo {
     display: block;
-    width: 25mm;
-    height: auto;
+    width: 50mm;
+    height: 25mm;
+    object-fit: contain;
+    object-position: left center;
     margin: 0 0 2mm 0;
   }
 
