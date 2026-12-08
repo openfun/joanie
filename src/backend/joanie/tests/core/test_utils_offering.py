@@ -4,12 +4,15 @@ from datetime import datetime, timedelta
 from unittest import mock
 from zoneinfo import ZoneInfo
 
+from django.utils import timezone as django_timezone
+
 from joanie.core import enums, factories
 from joanie.core.models import CourseProductRelation, CourseState
 from joanie.core.utils import webhooks
 from joanie.core.utils.offering import (
     get_generated_certificates,
     get_orders,
+    get_serialized_course_runs,
     synchronize_offerings,
 )
 from joanie.tests.base import LoggingTestCase
@@ -391,4 +394,50 @@ class UtilsCourseProductRelationTestCase(LoggingTestCase):
                 "resource_link": "https://example.com/api/v1.0/courses/"
                 f"{course_run.course.code}/products/{credential_product.id}/",
             },
+        )
+
+    def test_utils_offering_get_serialized_course_runs_credential_only_targeted(self):
+        """
+        For a credential product, all course runs are serialized with the offering uri
+        as resource link, so the remote catalog keeps only the last one. Course runs
+        not targeted by the product must not be serialized, otherwise an older course
+        run closed to enrollment can overwrite the targeted one.
+        """
+        now = django_timezone.now()
+        course = factories.CourseFactory()
+        # Created first: ongoing, enrollment closed, not targeted by the product
+        factories.CourseRunFactory(
+            course=course,
+            start=now - timedelta(days=30),
+            end=now + timedelta(days=30),
+            enrollment_start=now - timedelta(days=40),
+            enrollment_end=now - timedelta(days=10),
+            is_listed=True,
+        )
+        # Created second: future, enrollment open, targeted by the product
+        targeted_course_run = factories.CourseRunFactory(
+            course=course,
+            start=now + timedelta(days=30),
+            end=now + timedelta(days=90),
+            enrollment_start=now - timedelta(days=1),
+            enrollment_end=now + timedelta(days=29),
+            is_listed=False,
+        )
+        product = factories.ProductFactory(
+            type=enums.PRODUCT_TYPE_CREDENTIAL, courses=[course]
+        )
+        factories.ProductTargetCourseRelationFactory(
+            product=product, course=course, course_runs=[targeted_course_run]
+        )
+        offering = product.offerings.get()
+
+        serialized_course_runs = get_serialized_course_runs(
+            offering, visibility=enums.COURSE_AND_SEARCH
+        )
+
+        self.assertEqual(len(serialized_course_runs), 1)
+        self.assertEqual(serialized_course_runs[0]["resource_link"], offering.uri)
+        self.assertEqual(
+            serialized_course_runs[0]["enrollment_end"],
+            targeted_course_run.enrollment_end.isoformat(),
         )
