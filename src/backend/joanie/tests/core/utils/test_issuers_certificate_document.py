@@ -23,13 +23,20 @@ from joanie.tests.compare_image_utils import (
 )
 
 
-def generate_certificate(template: str, dual_issuers: bool = False):
-    """Generate a certificate with the given template and optional dual issuers."""
+def generate_certificate(
+    template: str, dual_issuers: bool = False, logo_size: tuple = (1, 1)
+):
+    """
+    Generate a certificate with the given template and optional dual issuers.
+    The first organization logo is a plain image of `logo_size` (width, height).
+    """
     organizations = [
         factories.OrganizationFactory(
             title="University X",
             representative="Joanie Cunningham",
             representative_profession="Head of the department",
+            logo__width=logo_size[0],
+            logo__height=logo_size[1],
         )
     ]
     if dual_issuers:
@@ -751,6 +758,51 @@ class UtilsIssuersCertificateGenerateDocumentTestCase(TestCase):
         )
 
         clear_generated_files(base_path, file_name)
+
+    def test_utils_issuers_verify_document_degree_style(self):
+        """
+        When generating the template of the degree, the style of the document
+        should match the original one. A wide organization logo is used to check
+        its size in the document.
+        """
+        base_path = settings.BASE_DIR + "/joanie/tests/core/utils/__diff__/"
+
+        certificate = generate_certificate(template=enums.DEGREE, logo_size=(300, 100))
+
+        pdf_path = call_issuers_generate_document(
+            name=certificate.certificate_definition.template,
+            context=certificate.get_document_context(),
+            path=base_path,
+            creation_date=True,
+        )
+
+        generated_image_path = convert_pdf_to_png(pdf_path)
+        generated_image = Image.open(generated_image_path).convert("RGB")
+
+        os.remove(base_path + certificate.certificate_definition.template + ".pdf")
+
+        original_image = Image.open(
+            base_path + certificate.certificate_definition.template + "_original.png"
+        ).convert("RGB")
+
+        self.assertEqual(generated_image.size, original_image.size)
+
+        diff = compare_images(
+            generated_image,
+            original_image,
+            base_path + certificate.certificate_definition.template + "_diff.png",
+        )
+        self.assertLessEqual(
+            diff,
+            1.5,
+            f"""
+            Test failed since the images are different, if you want to keep the new version use
+            mv -f {base_path}degree.png {base_path}degree_original.png
+            rm -f {base_path}degree_diff.png
+        """,
+        )
+
+        clear_generated_files(base_path, certificate.certificate_definition.template)
 
     def test_utils_issuers_generate_document_template_does_not_exist(self):
         """If the template html and css don't exist, issuer generate document should fail"""
