@@ -11,6 +11,8 @@ and this project adheres to
 
 ### Fixed
 
+- Only synchronize course runs targeted by a credential product
+  when synchronizing an offering
 - Only synchronize course runs and products that are related on saved course run
 
 ## [3.7.0] - 2026-12-10

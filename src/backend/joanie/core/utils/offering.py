@@ -79,6 +79,12 @@ def get_serialized_course_runs(offering, visibility=None):
     certifying = product.type == enums.PRODUCT_TYPE_CERTIFICATE
     course = offering.course
     course_runs = course.course_runs.all()
+    if not certifying:
+        # All runs are sent with the same resource link (offering.uri) and the
+        # last one wins: skip course runs the product does not target.
+        target_course_runs = product.target_course_runs.filter(course=course)
+        if target_course_runs.exists():
+            course_runs = target_course_runs
     serialized_course_runs = []
     for course_run in course_runs:
         if course_run.is_archived:
