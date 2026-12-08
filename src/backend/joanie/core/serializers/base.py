@@ -44,7 +44,7 @@ class CachedModelSerializer(serializers.ModelSerializer):
             cache.set(cache_key, representation, cache_ttl)
         else:
             logger.debug(
-                "Cache hit for %s: %s (cache_ttl=%s)",
+                "Cache hit for %s: '%s' (cache_ttl=%s)",
                 self.__class__.__name__,
                 cache_key,
                 settings.JOANIE_SERIALIZER_DEFAULT_CACHE_TTL,
