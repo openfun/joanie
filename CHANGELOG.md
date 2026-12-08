@@ -8,6 +8,11 @@ and this project adheres to
 
 ## [Unreleased]
 
+
+### Fixed
+
+- Only synchronize course runs and products that are related on saved course run
+
 ## [3.7.0] - 2026-12-10
 
 ### Changed

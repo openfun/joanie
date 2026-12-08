@@ -1110,11 +1110,9 @@ class CourseRun(parler_models.TranslatableModel, BaseModel):
         certificate_discount = None
         offering = None
         resource_link = self.uri
-
         if product:
             logger.debug("[SYNC] product: %s", product)
             price = product.price
-
             try:
                 offering = CourseProductRelation.objects.get(
                     course=self.course, product=product
@@ -1164,6 +1162,7 @@ class CourseRun(parler_models.TranslatableModel, BaseModel):
             "catalog_visibility": visibility
             or (enums.COURSE_AND_SEARCH if self.is_listed else enums.HIDDEN),
             "course": self.course.code,
+            "start": self.start.isoformat() if self.start else None,
             "end": self.end.isoformat() if self.end else None,
             "enrollment_start": self.enrollment_start.isoformat()
             if self.enrollment_start
@@ -1181,7 +1180,6 @@ class CourseRun(parler_models.TranslatableModel, BaseModel):
             "certificate_discount": certificate_discount,
             "languages": self.languages,
             "resource_link": resource_link,
-            "start": self.start.isoformat() if self.start else None,
         }
 
     def get_certificate_offer(self):
@@ -1211,8 +1209,8 @@ class CourseRun(parler_models.TranslatableModel, BaseModel):
         current course run.
         """
         products = self.course.products.model.objects.filter(
-            models.Q(target_course_relations__course_runs__isnull=True)
-            | models.Q(target_course_relations__course_runs=self),
+            Q(target_course_relations__course_runs__isnull=True)
+            | Q(target_course_relations__course_runs=self),
             target_course_relations__course=self.course,
         )
 

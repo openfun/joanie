@@ -86,9 +86,14 @@ def on_change_course_runs_to_product_target_course_relation(
 def on_save_course_run(instance, **kwargs):
     """Synchronize the course run and products related to the course run being saved."""
     # Synchronize the course run itself
-    if products := instance.course.products.all():
+    if certificates := instance.course.products.filter(
+        type=enums.PRODUCT_TYPE_CERTIFICATE
+    ):
+        logger.debug(
+            "[SYNC] Certificate products related to course run synchronizing..."
+        )
         serialized_course_runs = [
-            instance.get_serialized(product=product) for product in products
+            instance.get_serialized(product=product) for product in certificates
         ]
     else:
         logger.debug("[SYNC] No products linked to this course run")

@@ -14,7 +14,7 @@ from viewflow import fsm
 
 from joanie.core import enums, factories, models
 from joanie.core.api import client as api_client
-from joanie.core.models import CourseState, Enrollment
+from joanie.core.models import BaseModel, CourseState, Enrollment
 from joanie.core.serializers import fields
 from joanie.core.utils import webhooks
 from joanie.payment.factories import BillingAddressDictFactory, CreditCardFactory
@@ -2048,7 +2048,6 @@ class OrderCreateApiTest(BaseAPITestCase):
                 offering = product.offerings.first()
                 organization = offering.organizations.first()
                 billing_address = BillingAddressDictFactory()
-
                 factories.OrderFactory(
                     owner=user,
                     course=None,
@@ -2076,7 +2075,6 @@ class OrderCreateApiTest(BaseAPITestCase):
 
                 if state in enums.ORDER_INACTIVE_STATES:
                     self.assertStatusCodeEqual(response, HTTPStatus.CREATED)
-                    # sync has been called
                     self.assertEqual(mock_sync.call_count, 1)
                     synchronized_course_run = mock_sync.call_args_list[0][0][0][0]
                     self.assertEqual(
@@ -2443,10 +2441,12 @@ class OrderCreateApiTest(BaseAPITestCase):
             response.json(),
         )
 
+    @mock.patch.object(BaseModel, "clear_cache")
     @mock.patch.object(webhooks, "synchronize_course_runs")
     def test_api_order_create_discount_rate_offering_rule_enabled_last_seat_available(
         self,
         mock_sync,
+        mock_clear_cache,
     ):
         """
         Authenticated user creates an order on an offering rule that is enabled and has one
@@ -2464,6 +2464,8 @@ class OrderCreateApiTest(BaseAPITestCase):
             is_active=True,
             nb_seats=2,
         )
+        # We want to test clearing cache post-order
+        mock_clear_cache.reset_mock()
         factories.OrderFactory(
             offering_rules=[offering_rule],
             course=offering.course,
@@ -2472,6 +2474,7 @@ class OrderCreateApiTest(BaseAPITestCase):
                 [enums.ORDER_STATE_COMPLETED, enums.ORDER_STATE_PENDING]
             ),
         )
+
         mock_sync.reset_mock()
 
         data = {
@@ -2494,6 +2497,7 @@ class OrderCreateApiTest(BaseAPITestCase):
         # sync has been called
         self.assertEqual(mock_sync.call_count, 1)
         synchronized_course_runs = mock_sync.call_args_list[0][0][0][0]
+        mock_clear_cache.assert_called_once()
         self.assertEqual(
             {
                 "catalog_visibility": enums.COURSE_AND_SEARCH,

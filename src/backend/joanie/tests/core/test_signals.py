@@ -89,54 +89,56 @@ class SignalsTestCase(TestCase):
         Webhook should be triggered when a course run is saved, updating the equivalent
         course run of products related via target course and the course run itself.
         """
-        course_run = factories.CourseRunFactory(
+        course = factories.CourseFactory()
+        course_runs = factories.CourseRunFactory.create_batch(
+            2,
+            course=course,
             start=datetime(2022, 7, 7, 7, 0, tzinfo=ZoneInfo("UTC")),
             is_listed=True,
         )
-        products = factories.ProductFactory.create_batch(
-            2, target_courses=[course_run.course]
-        )
-        offerings = models.CourseProductRelation.objects.filter(product__in=products)
-        mock_sync.reset_mock()
-        mock_clear_cache.reset_mock()
-
-        course_run.save()
-
-        self.assertEqual(mock_sync.call_count, 1)
-        synchronized_course_runs = mock_sync.call_args_list[0][0][0]
-        self.assertCountEqual(
-            [course_run["resource_link"] for course_run in synchronized_course_runs],
-            [
-                f"https://example.com/api/v1.0/course-runs/{course_run.id}/",
-                (
-                    "https://example.com/api/v1.0/"
-                    f"courses/{offerings[0].course.code}/products/{offerings[0].product.id}/"
-                ),
-                (
-                    "https://example.com/api/v1.0/"
-                    f"courses/{offerings[1].course.code}/products/{offerings[1].product.id}/"
-                ),
-            ],
-        )
-        self.assertCountEqual(
-            [course_run["course"] for course_run in synchronized_course_runs],
-            [
-                course_run.course.code,
-                offerings[0].course.code,
-                offerings[1].course.code,
-            ],
-        )
-        self.assertEqual(
-            [course_run["start"] for course_run in synchronized_course_runs],
-            ["2022-07-07T07:00:00+00:00"] * 3,
-        )
-        for synchronized_course_run in synchronized_course_runs:
-            self.assertEqual(
-                synchronized_course_run["catalog_visibility"], enums.COURSE_AND_SEARCH
+        products = factories.ProductFactory.create_batch(2, target_courses=[course])
+        for product, course_run in zip(products, course_runs, strict=True):
+            factories.ProductTargetCourseRelationFactory(
+                product=product, course=course, course_runs=[course_run]
             )
 
-        # no offering cache should be cleared
-        mock_clear_cache.assert_not_called()
+        for product, course_run in zip(products, course_runs, strict=True):
+            offering = product.offerings.get()
+            mock_sync.reset_mock()
+            mock_clear_cache.reset_mock()
+
+            course_run.save()
+
+            self.assertEqual(mock_sync.call_count, 1)
+            synchronized_course_runs = mock_sync.call_args_list[0][0][0]
+            # Only the saved course run and the offering of the product restricted
+            # to this course run are synchronized
+            self.assertCountEqual(
+                [data["resource_link"] for data in synchronized_course_runs],
+                [
+                    f"https://example.com/api/v1.0/course-runs/{course_run.id}/",
+                    (
+                        "https://example.com/api/v1.0/"
+                        f"courses/{offering.course.code}/products/{offering.product.id}/"
+                    ),
+                ],
+            )
+            self.assertCountEqual(
+                [data["course"] for data in synchronized_course_runs],
+                [course.code, offering.course.code],
+            )
+            self.assertEqual(
+                [data["start"] for data in synchronized_course_runs],
+                ["2022-07-07T07:00:00+00:00"] * 2,
+            )
+            for synchronized_course_run in synchronized_course_runs:
+                self.assertEqual(
+                    synchronized_course_run["catalog_visibility"],
+                    enums.COURSE_AND_SEARCH,
+                )
+
+            # no offering cache should be cleared
+            mock_clear_cache.assert_not_called()
 
     def test_signals_on_save_course_run_target_course_restrict(
         self, mock_sync, mock_clear_cache
@@ -223,7 +225,7 @@ class SignalsTestCase(TestCase):
         # no offering cache should be cleared
         mock_clear_cache.assert_not_called()
 
-    def test_signals_on_save_course_run_target_course_certificate(
+    def test_signals_on_save_course_run_target_course_certificate_1(
         self, mock_sync, mock_clear_cache
     ):
         """
@@ -236,7 +238,12 @@ class SignalsTestCase(TestCase):
             is_gradable=True,
         )
         product = factories.ProductFactory(
-            type=enums.PRODUCT_TYPE_CERTIFICATE, courses=[course_run.course]
+            type=enums.PRODUCT_TYPE_CERTIFICATE,
+            courses=[course_run.course],
+            price="200.00",
+        )
+        factories.ProductTargetCourseRelationFactory(
+            product=product, course=course_run.course, course_runs=[course_run]
         )
         mock_sync.reset_mock()
         mock_clear_cache.reset_mock()
@@ -266,6 +273,9 @@ class SignalsTestCase(TestCase):
             type=enums.PRODUCT_TYPE_CERTIFICATE,
             courses=[course_run.course],
             price=D("100.00"),
+        )
+        factories.ProductTargetCourseRelationFactory(
+            product=product, course=course_run.course, course_runs=[course_run]
         )
         offering = product.offerings.first()
         factories.OfferingRuleFactory(
@@ -2221,3 +2231,57 @@ class SignalsTestCase(TestCase):
                 },
             ],
         )
+
+    def test_signals_on_save_course_run_several_credential_products(
+        self, mock_sync, mock_clear_cache
+    ):
+        """
+        When several credential products are offered on the course of a course run, their
+        prices should not be set on the course run. The course run should be synchronized
+        only once and each price should only be bound to its own offering.
+        """
+        course = factories.CourseFactory()
+        course_runs = factories.CourseRunFactory.create_batch(
+            2, course=course, is_listed=True
+        )
+        products = [
+            factories.ProductFactory(courses=[course], price=D("300.00")),
+            factories.ProductFactory(courses=[course], price=D("900.00")),
+        ]
+        for product, course_run in zip(products, course_runs, strict=True):
+            factories.ProductTargetCourseRelationFactory(
+                product=product, course=course, course_runs=[course_run]
+            )
+
+        for product, course_run in zip(products, course_runs, strict=True):
+            mock_sync.reset_mock()
+            mock_clear_cache.reset_mock()
+
+            course_run.save()
+
+            self.assertEqual(mock_sync.call_count, 1)
+            synchronized_course_runs = mock_sync.call_args_list[0][0][0]
+            self.assertEqual(
+                [
+                    (
+                        data["resource_link"],
+                        data.get("price"),
+                        data.get("certificate_price"),
+                    )
+                    for data in synchronized_course_runs
+                ],
+                [
+                    (
+                        f"https://example.com/api/v1.0/course-runs/{course_run.id}/",
+                        None,
+                        None,
+                    ),
+                    (
+                        "https://example.com/api/v1.0/"
+                        f"courses/{course.code}/products/{product.id}/",
+                        product.price,
+                        None,
+                    ),
+                ],
+            )
+            self.assertEqual(mock_clear_cache.call_count, 2)

@@ -4,12 +4,15 @@ from datetime import datetime, timedelta
 from unittest import mock
 from zoneinfo import ZoneInfo
 
+from django.utils import timezone as django_timezone
+
 from joanie.core import enums, factories
 from joanie.core.models import CourseProductRelation, CourseState
 from joanie.core.utils import webhooks
 from joanie.core.utils.offering import (
     get_generated_certificates,
     get_orders,
+    get_serialized_course_runs,
     synchronize_offerings,
 )
 from joanie.tests.base import LoggingTestCase
