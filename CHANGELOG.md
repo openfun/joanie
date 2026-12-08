@@ -8,6 +8,11 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Fixed
+
+- Only synchronize course runs targeted by a credential product
+  when synchronizing an offering
+
 ### Changed
 
 - Transition from error to refused state the installment in
