@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: joanie\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 13:14+0000\n"
-"PO-Revision-Date: 2026-11-20 17:02\n"
+"POT-Creation-Date: 2026-11-30 14:54+0000\n"
+"PO-Revision-Date: 2026-12-10 10:08\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
 "Language: fr_FR\n"
@@ -723,20 +723,20 @@ msgstr "Utilisateurs"
 #: joanie/core/models/accounts.py:161 joanie/core/models/certifications.py:33
 #: joanie/core/models/contracts.py:29 joanie/core/models/courses.py:182
 #: joanie/core/models/courses.py:513 joanie/core/models/courses.py:1043
-#: joanie/core/models/products.py:108 joanie/core/models/products.py:3056
+#: joanie/core/models/products.py:108 joanie/core/models/products.py:3057
 #: joanie/core/models/quotes.py:27 joanie/payment/models.py:497
 msgid "title"
 msgstr "titre"
 
-#: joanie/core/models/accounts.py:162 joanie/core/models/products.py:2299
+#: joanie/core/models/accounts.py:162 joanie/core/models/products.py:2300
 msgid "address"
 msgstr "adresse"
 
-#: joanie/core/models/accounts.py:163 joanie/core/models/products.py:2302
+#: joanie/core/models/accounts.py:163 joanie/core/models/products.py:2303
 msgid "postcode"
 msgstr "code postal"
 
-#: joanie/core/models/accounts.py:164 joanie/core/models/products.py:2305
+#: joanie/core/models/accounts.py:164 joanie/core/models/products.py:2306
 msgid "city"
 msgstr "ville"
 
@@ -744,23 +744,23 @@ msgstr "ville"
 msgid "country"
 msgstr "pays"
 
-#: joanie/core/models/accounts.py:166 joanie/core/models/products.py:3098
+#: joanie/core/models/accounts.py:166 joanie/core/models/products.py:3099
 msgid "first name"
 msgstr "prénom"
 
-#: joanie/core/models/accounts.py:167 joanie/core/models/products.py:3099
+#: joanie/core/models/accounts.py:167 joanie/core/models/products.py:3100
 msgid "last name"
 msgstr "nom de famille"
 
 #: joanie/core/models/accounts.py:170 joanie/core/models/courses.py:400
 #: joanie/core/models/courses.py:658 joanie/core/models/products.py:1098
-#: joanie/core/models/products.py:2272
+#: joanie/core/models/products.py:2273
 msgid "owner"
 msgstr "propriétaire"
 
 #: joanie/core/models/accounts.py:178 joanie/core/models/certifications.py:98
 #: joanie/core/models/courses.py:971 joanie/core/models/products.py:1039
-#: joanie/core/models/products.py:2255
+#: joanie/core/models/products.py:2256
 msgid "organization"
 msgstr "établissement"
 
@@ -886,7 +886,7 @@ msgid "Date of issuance"
 msgstr "Date de délivrance"
 
 #: joanie/core/models/certifications.py:83 joanie/core/models/contracts.py:93
-#: joanie/core/models/products.py:2165 joanie/payment/models.py:55
+#: joanie/core/models/products.py:2166 joanie/payment/models.py:55
 msgid "order"
 msgstr "commande"
 
@@ -1013,7 +1013,7 @@ msgid "forever open"
 msgstr "ouvert indéfiniment"
 
 #: joanie/core/models/courses.py:180 joanie/core/models/courses.py:510
-#: joanie/core/models/products.py:3183
+#: joanie/core/models/products.py:3184
 msgid "code"
 msgstr "code"
 
@@ -1135,7 +1135,7 @@ msgstr "Droits d'accès aux cours"
 
 #: joanie/core/models/courses.py:776 joanie/core/models/courses.py:1037
 #: joanie/core/models/products.py:436 joanie/core/models/products.py:1054
-#: joanie/core/models/products.py:2153
+#: joanie/core/models/products.py:2154
 msgid "course"
 msgstr "cours"
 
@@ -1169,7 +1169,7 @@ msgid "offering"
 msgstr "offre commerciale"
 
 #: joanie/core/models/courses.py:976 joanie/core/models/products.py:532
-#: joanie/core/models/products.py:778 joanie/core/models/products.py:3207
+#: joanie/core/models/products.py:778 joanie/core/models/products.py:3208
 msgid "is active"
 msgstr "est actif"
 
@@ -1346,7 +1346,7 @@ msgstr "Produits"
 msgid "Certificate definition is only allowed for product kinds: "
 msgstr "La définition de certificat n'est autorisée que pour les produits de types : "
 
-#: joanie/core/models/products.py:451 joanie/core/models/products.py:2159
+#: joanie/core/models/products.py:451 joanie/core/models/products.py:2160
 msgid "course runs"
 msgstr "sessions de cours"
 
@@ -1354,11 +1354,11 @@ msgstr "sessions de cours"
 msgid "position in product"
 msgstr "position dans le produit"
 
-#: joanie/core/models/products.py:456 joanie/core/models/products.py:2171
+#: joanie/core/models/products.py:456 joanie/core/models/products.py:2172
 msgid "take into account for certification"
 msgstr "prendre en compte pour la certification"
 
-#: joanie/core/models/products.py:457 joanie/core/models/products.py:2172
+#: joanie/core/models/products.py:457 joanie/core/models/products.py:2173
 msgid "Take into account the course grade for certification."
 msgstr "Prendre en compte la note du cours pour la certification."
 
@@ -1371,7 +1371,7 @@ msgid "Target courses relations to products with a position"
 msgstr "Relation de cours cibles à des produits avec une position"
 
 #: joanie/core/models/products.py:519 joanie/core/models/products.py:750
-#: joanie/core/models/products.py:2361
+#: joanie/core/models/products.py:2362
 msgid "Number of seats"
 msgstr "Nombre de places"
 
@@ -1455,7 +1455,7 @@ msgstr "Règles d'offre"
 msgid "order group"
 msgstr "groupe de commandes"
 
-#: joanie/core/models/products.py:1075 joanie/core/models/products.py:2410
+#: joanie/core/models/products.py:1075 joanie/core/models/products.py:2411
 msgid "offering rule"
 msgstr "règle d'offre"
 
@@ -1499,7 +1499,7 @@ msgstr "Échéancier pour la commande."
 msgid "credit card"
 msgstr "carte de crédit"
 
-#: joanie/core/models/products.py:1155 joanie/core/models/products.py:2264
+#: joanie/core/models/products.py:1155 joanie/core/models/products.py:2265
 msgid "voucher"
 msgstr "coupon"
 
@@ -1559,260 +1559,260 @@ msgstr "Cette commande n'est pas prête à être évaluée."
 msgid "Course run "
 msgstr "Session de cours "
 
-#: joanie/core/models/products.py:2169
+#: joanie/core/models/products.py:2170
 msgid "position in order"
 msgstr "position dans la commande"
 
-#: joanie/core/models/products.py:2180
+#: joanie/core/models/products.py:2181
 msgid "Course relation to an order with a position"
 msgstr "Relation d'un cours à une commande avec une position"
 
-#: joanie/core/models/products.py:2181
+#: joanie/core/models/products.py:2182
 msgid "Courses relations to orders with a position"
 msgstr "Relations de cours à des commandes avec une position"
 
-#: joanie/core/models/products.py:2213 joanie/payment/models.py:63
+#: joanie/core/models/products.py:2214 joanie/payment/models.py:63
 msgid "batch order"
 msgstr "commande groupée"
 
-#: joanie/core/models/products.py:2214
+#: joanie/core/models/products.py:2215
 msgid "batch orders"
 msgstr "commandes groupées"
 
-#: joanie/core/models/products.py:2234
+#: joanie/core/models/products.py:2235
 msgid "course product relation batch orders"
 msgstr "relation produit-cours des commandes groupées"
 
-#: joanie/core/models/products.py:2274
+#: joanie/core/models/products.py:2275
 msgid "eligible person to sign the convention from the company"
 msgstr "personne habilitée par l'Organisme à signer la convention"
 
-#: joanie/core/models/products.py:2279
+#: joanie/core/models/products.py:2280
 msgid "company identification number"
 msgstr "numéro d'identification de l'organisme"
 
-#: joanie/core/models/products.py:2280
+#: joanie/core/models/products.py:2281
 msgid "company identification number like SIRET in France"
 msgstr "numéro d'identification de l'Organisme comme SIRET en France"
 
-#: joanie/core/models/products.py:2285
+#: joanie/core/models/products.py:2286
 msgid "Tax registration number"
 msgstr "Numéro d’immatriculation fiscale"
 
-#: joanie/core/models/products.py:2287
+#: joanie/core/models/products.py:2288
 msgid "company's vat identification number like Numero de TVA intracommunautaire in France"
 msgstr "numéro de TVA de l’organisme"
 
-#: joanie/core/models/products.py:2294 joanie/core/models/products.py:2295
+#: joanie/core/models/products.py:2295 joanie/core/models/products.py:2296
 msgid "company name"
 msgstr "raison sociale"
 
-#: joanie/core/models/products.py:2299
+#: joanie/core/models/products.py:2300
 msgid "company address"
 msgstr "siège social de l'organisme"
 
-#: joanie/core/models/products.py:2302
+#: joanie/core/models/products.py:2303
 msgid "company postcode"
 msgstr "code postal de l'entreprise"
 
-#: joanie/core/models/products.py:2305
+#: joanie/core/models/products.py:2306
 msgid "company city"
 msgstr "ville de l'organisme"
 
-#: joanie/core/models/products.py:2307
+#: joanie/core/models/products.py:2308
 msgid "company country"
 msgstr "pays de l'organisme"
 
-#: joanie/core/models/products.py:2310
+#: joanie/core/models/products.py:2311
 msgid "billing address of the company"
 msgstr "adresse de facturation de l'organisme"
 
-#: joanie/core/models/products.py:2311
+#: joanie/core/models/products.py:2312
 msgid "billing address if different from company's address"
 msgstr "adresse de facturation si différente de l'adresse de l'organisme"
 
-#: joanie/core/models/products.py:2318
+#: joanie/core/models/products.py:2319
 msgid "Administrative firstname"
 msgstr "Prénom du contact administratif"
 
-#: joanie/core/models/products.py:2324
+#: joanie/core/models/products.py:2325
 msgid "Administrative lastname"
 msgstr "Nom du contact administratif"
 
-#: joanie/core/models/products.py:2327
+#: joanie/core/models/products.py:2328
 msgid "Administrative profession representative"
 msgstr "Fonction du représentant administratif"
 
-#: joanie/core/models/products.py:2328
+#: joanie/core/models/products.py:2329
 msgid "administrative profession representative"
 msgstr "fonction du représentant administratif"
 
-#: joanie/core/models/products.py:2334
+#: joanie/core/models/products.py:2335
 msgid "Administrative email"
 msgstr "Courriel du contact administratif"
 
-#: joanie/core/models/products.py:2337
+#: joanie/core/models/products.py:2338
 msgid "Administrative phone number"
 msgstr "Numéro de téléphone du contact administratif"
 
-#: joanie/core/models/products.py:2344
+#: joanie/core/models/products.py:2345
 msgid "Signatory firstname"
 msgstr "Prénom du signataire"
 
-#: joanie/core/models/products.py:2348
+#: joanie/core/models/products.py:2349
 msgid "Signatory lastname"
 msgstr "Nom du signataire"
 
-#: joanie/core/models/products.py:2351
+#: joanie/core/models/products.py:2352
 msgid "Signatory email"
 msgstr "Email du signataire"
 
-#: joanie/core/models/products.py:2354
+#: joanie/core/models/products.py:2355
 msgid "Signatory telephone"
 msgstr "Téléphone du signataire"
 
-#: joanie/core/models/products.py:2357
+#: joanie/core/models/products.py:2358
 msgid "Signatory profession"
 msgstr "Fonction du signataire"
 
-#: joanie/core/models/products.py:2362
+#: joanie/core/models/products.py:2363
 msgid "The number of seats to reserve"
 msgstr "Le nombre de places à réserver"
 
-#: joanie/core/models/products.py:2368
+#: joanie/core/models/products.py:2369
 msgid "trainees"
 msgstr "stagiaires"
 
-#: joanie/core/models/products.py:2369
+#: joanie/core/models/products.py:2370
 msgid "trainees name list"
 msgstr "liste des noms des stagiaires"
 
-#: joanie/core/models/products.py:2377
+#: joanie/core/models/products.py:2378
 msgid "funding entity name"
 msgstr "raison sociale de l'organisme financeur"
 
-#: joanie/core/models/products.py:2378
+#: joanie/core/models/products.py:2379
 msgid "funding entity's name that helps financially the payment"
 msgstr "nom de l’organisme financeur contribuant au paiement"
 
-#: joanie/core/models/products.py:2384
+#: joanie/core/models/products.py:2385
 msgid "funding amount"
 msgstr "montant du financement"
 
-#: joanie/core/models/products.py:2386
+#: joanie/core/models/products.py:2387
 msgid "funding amount of the batch order from the funding entity"
 msgstr "montant du financement de la commande groupée par l’organisme financeur"
 
-#: joanie/core/models/products.py:2394 joanie/payment/models.py:70
+#: joanie/core/models/products.py:2395 joanie/payment/models.py:70
 #: joanie/payment/models.py:345
 msgid "total"
 msgstr "total"
 
-#: joanie/core/models/products.py:2396
+#: joanie/core/models/products.py:2397
 msgid "total price for orders"
 msgstr "prix total des commandes"
 
-#: joanie/core/models/products.py:2429
+#: joanie/core/models/products.py:2430
 msgid "Your product doesn't have a contract definition for batch orders attached, aborting create batch order."
 msgstr "Aucun modèle de convention pour les commandes groupées n’est associé à ce produit. Création de la commande groupée annulée."
 
-#: joanie/core/models/products.py:2437
+#: joanie/core/models/products.py:2438
 msgid "Your product doesn't have a quote definition attached, aborting create batch order."
 msgstr "Aucun modèle de devis n’est associé à ce produit. Création de la commande groupée annulée."
 
-#: joanie/core/models/products.py:2584
+#: joanie/core/models/products.py:2585
 msgid "The batch order isn't eligible to be signed"
 msgstr "La commande groupée n’est pas éligible à la signature"
 
-#: joanie/core/models/products.py:2596
+#: joanie/core/models/products.py:2597
 msgid "Contract is already signed by the buyer, cannot resubmit."
 msgstr "Le contrat est déjà signé par l'acheteur, impossible de le soumettre à nouveau."
 
-#: joanie/core/models/products.py:2663
+#: joanie/core/models/products.py:2664
 msgid "The batch order has no contract."
 msgstr "La commande groupée n'a pas de contrat."
 
-#: joanie/core/models/products.py:2667
+#: joanie/core/models/products.py:2668
 msgid "Cannot abort the signature procedure, the contract was not yet submitted."
 msgstr "Impossible d'annuler la procédure de signature, le contrat n'a pas encore été soumis."
 
-#: joanie/core/models/products.py:2673
+#: joanie/core/models/products.py:2674
 msgid "The contract is already fully signed, the procedure is already stopped."
 msgstr "Le contrat est déjà signé, la procédure est déjà interrompue."
 
-#: joanie/core/models/products.py:3051
+#: joanie/core/models/products.py:3052
 msgid "Skill"
 msgstr "Compétence"
 
-#: joanie/core/models/products.py:3052
+#: joanie/core/models/products.py:3053
 msgid "Skills"
 msgstr "Compétences"
 
-#: joanie/core/models/products.py:3071
+#: joanie/core/models/products.py:3072
 msgid "A skill with this title already exists."
 msgstr "Cette compétence existe déjà."
 
-#: joanie/core/models/products.py:3093
+#: joanie/core/models/products.py:3094
 msgid "Teacher"
 msgstr "Responsable pédagogique"
 
-#: joanie/core/models/products.py:3094
+#: joanie/core/models/products.py:3095
 msgid "Teachers"
 msgstr "Responsables pédagogiques"
 
-#: joanie/core/models/products.py:3109 joanie/core/serializers/admin.py:1559
+#: joanie/core/models/products.py:3110 joanie/core/serializers/admin.py:1559
 msgid "Discount"
 msgstr "Réduction"
 
-#: joanie/core/models/products.py:3110
+#: joanie/core/models/products.py:3111
 msgid "Discounts"
 msgstr "Réductions"
 
-#: joanie/core/models/products.py:3126
+#: joanie/core/models/products.py:3127
 msgid "amount"
 msgstr "montant"
 
-#: joanie/core/models/products.py:3127
+#: joanie/core/models/products.py:3128
 msgid "Discount amount"
 msgstr "Montant de la réduction"
 
-#: joanie/core/models/products.py:3133
+#: joanie/core/models/products.py:3134
 msgid "rate"
 msgstr "taux"
 
-#: joanie/core/models/products.py:3134
+#: joanie/core/models/products.py:3135
 msgid "Discount rate"
 msgstr "Taux de réduction"
 
-#: joanie/core/models/products.py:3178 joanie/core/serializers/admin.py:1560
+#: joanie/core/models/products.py:3179 joanie/core/serializers/admin.py:1560
 msgid "Voucher"
 msgstr "Coupon"
 
-#: joanie/core/models/products.py:3179
+#: joanie/core/models/products.py:3180
 msgid "Vouchers"
 msgstr "Coupons"
 
-#: joanie/core/models/products.py:3184
+#: joanie/core/models/products.py:3185
 msgid "Voucher code"
 msgstr "Code du coupon"
 
-#: joanie/core/models/products.py:3191
+#: joanie/core/models/products.py:3192
 msgid "discount"
 msgstr "réduction"
 
-#: joanie/core/models/products.py:3198
+#: joanie/core/models/products.py:3199
 msgid "multiple use"
 msgstr "utilisation multiple"
 
-#: joanie/core/models/products.py:3199
+#: joanie/core/models/products.py:3200
 msgid "Voucher can be used multiple times per user."
 msgstr "Le coupon peut être utilisé plusieurs fois par utilisateur."
 
-#: joanie/core/models/products.py:3203
+#: joanie/core/models/products.py:3204
 msgid "multiple users"
 msgstr "plusieurs utilisateurs"
 
-#: joanie/core/models/products.py:3204
+#: joanie/core/models/products.py:3205
 msgid "Voucher can be used by multiple users."
 msgstr "Le coupon peut être utilisé par plusieurs utilisateurs."
 
@@ -2217,17 +2217,17 @@ msgid "Sentry tools"
 msgstr "Sentry"
 
 #: joanie/core/templates/certificate/verify.html:10
-#: joanie/core/templates/mail/html/installment_paid.html:159
-#: joanie/core/templates/mail/html/installment_refused.html:159
-#: joanie/core/templates/mail/html/installment_reminder.html:159
-#: joanie/core/templates/mail/html/installments_fully_paid.html:159
-#: joanie/core/templates/mail/html/invitation_to_sign_contract.html:159
-#: joanie/core/templates/mail/html/order_refunded.html:159
-#: joanie/core/templates/mail/html/order_validated.html:159
-#: joanie/core/templates/mail/html/quote_arrival.html:159
-#: joanie/core/templates/mail/html/withdrawal_confirmation.html:159
-#: joanie/core/templates/mail/html/withdrawal_rejection.html:159
-#: joanie/core/templates/mail/html/withdrawal_request.html:159
+#: joanie/core/templates/mail/html/installment_paid.html:153
+#: joanie/core/templates/mail/html/installment_refused.html:153
+#: joanie/core/templates/mail/html/installment_reminder.html:153
+#: joanie/core/templates/mail/html/installments_fully_paid.html:153
+#: joanie/core/templates/mail/html/invitation_to_sign_contract.html:153
+#: joanie/core/templates/mail/html/order_refunded.html:153
+#: joanie/core/templates/mail/html/order_validated.html:153
+#: joanie/core/templates/mail/html/quote_arrival.html:153
+#: joanie/core/templates/mail/html/withdrawal_confirmation.html:153
+#: joanie/core/templates/mail/html/withdrawal_rejection.html:153
+#: joanie/core/templates/mail/html/withdrawal_request.html:153
 #: joanie/core/templates/mail/text/installment_paid.txt:3
 #: joanie/core/templates/mail/text/installment_refused.txt:3
 #: joanie/core/templates/mail/text/installment_reminder.txt:3
@@ -2455,11 +2455,11 @@ msgid "Appendices"
 msgstr "Annexes"
 
 #: joanie/core/templates/issuers/contract_definition_default.html:144
-#: joanie/core/templates/mail/html/installment_paid.html:259
-#: joanie/core/templates/mail/html/installment_refused.html:235
-#: joanie/core/templates/mail/html/installment_reminder.html:235
-#: joanie/core/templates/mail/html/installments_fully_paid.html:259
-#: joanie/core/templates/mail/html/order_refunded.html:235
+#: joanie/core/templates/mail/html/installment_paid.html:253
+#: joanie/core/templates/mail/html/installment_refused.html:229
+#: joanie/core/templates/mail/html/installment_reminder.html:229
+#: joanie/core/templates/mail/html/installments_fully_paid.html:253
+#: joanie/core/templates/mail/html/order_refunded.html:229
 #: joanie/core/templates/mail/text/installment_paid.txt:18
 #: joanie/core/templates/mail/text/installment_refused.txt:15
 #: joanie/core/templates/mail/text/installment_reminder.txt:15
@@ -2780,16 +2780,16 @@ msgstr "Nombre de places : "
 msgid "Quote issued on: "
 msgstr "Devis émis le : "
 
-#: joanie/core/templates/mail/html/installment_paid.html:187
-#: joanie/core/templates/mail/html/installment_refused.html:187
-#: joanie/core/templates/mail/html/installment_reminder.html:187
-#: joanie/core/templates/mail/html/installments_fully_paid.html:187
-#: joanie/core/templates/mail/html/invitation_to_sign_contract.html:187
-#: joanie/core/templates/mail/html/order_refunded.html:187
-#: joanie/core/templates/mail/html/quote_arrival.html:187
-#: joanie/core/templates/mail/html/withdrawal_confirmation.html:187
-#: joanie/core/templates/mail/html/withdrawal_rejection.html:187
-#: joanie/core/templates/mail/html/withdrawal_request.html:187
+#: joanie/core/templates/mail/html/installment_paid.html:181
+#: joanie/core/templates/mail/html/installment_refused.html:181
+#: joanie/core/templates/mail/html/installment_reminder.html:181
+#: joanie/core/templates/mail/html/installments_fully_paid.html:181
+#: joanie/core/templates/mail/html/invitation_to_sign_contract.html:181
+#: joanie/core/templates/mail/html/order_refunded.html:181
+#: joanie/core/templates/mail/html/quote_arrival.html:181
+#: joanie/core/templates/mail/html/withdrawal_confirmation.html:181
+#: joanie/core/templates/mail/html/withdrawal_rejection.html:181
+#: joanie/core/templates/mail/html/withdrawal_request.html:181
 #: joanie/core/templates/mail/text/installment_paid.txt:7
 #: joanie/core/templates/mail/text/installment_refused.txt:7
 #: joanie/core/templates/mail/text/installment_reminder.txt:7
@@ -2804,16 +2804,16 @@ msgstr "Devis émis le : "
 msgid " Hello %(name)s, "
 msgstr " Bonjour %(name)s, "
 
-#: joanie/core/templates/mail/html/installment_paid.html:187
-#: joanie/core/templates/mail/html/installment_refused.html:187
-#: joanie/core/templates/mail/html/installment_reminder.html:187
-#: joanie/core/templates/mail/html/installments_fully_paid.html:187
-#: joanie/core/templates/mail/html/invitation_to_sign_contract.html:187
-#: joanie/core/templates/mail/html/order_refunded.html:187
-#: joanie/core/templates/mail/html/quote_arrival.html:187
-#: joanie/core/templates/mail/html/withdrawal_confirmation.html:187
-#: joanie/core/templates/mail/html/withdrawal_rejection.html:187
-#: joanie/core/templates/mail/html/withdrawal_request.html:187
+#: joanie/core/templates/mail/html/installment_paid.html:181
+#: joanie/core/templates/mail/html/installment_refused.html:181
+#: joanie/core/templates/mail/html/installment_reminder.html:181
+#: joanie/core/templates/mail/html/installments_fully_paid.html:181
+#: joanie/core/templates/mail/html/invitation_to_sign_contract.html:181
+#: joanie/core/templates/mail/html/order_refunded.html:181
+#: joanie/core/templates/mail/html/quote_arrival.html:181
+#: joanie/core/templates/mail/html/withdrawal_confirmation.html:181
+#: joanie/core/templates/mail/html/withdrawal_rejection.html:181
+#: joanie/core/templates/mail/html/withdrawal_request.html:181
 #: joanie/core/templates/mail/text/installment_paid.txt:9
 #: joanie/core/templates/mail/text/installment_refused.txt:9
 #: joanie/core/templates/mail/text/installment_reminder.txt:9
@@ -2827,21 +2827,21 @@ msgstr " Bonjour %(name)s, "
 msgid "Hello,"
 msgstr "Bonjour,"
 
-#: joanie/core/templates/mail/html/installment_paid.html:211
+#: joanie/core/templates/mail/html/installment_paid.html:205
 #, python-format
 msgid " For the course <strong>%(title)s</strong>, the %(targeted_installment_index)s installment has been successfully paid. <br /> "
 msgstr " Pour le cours <strong>%(title)s</strong>, la %(targeted_installment_index)s échéance a été payée avec succès. <br /> "
 
-#: joanie/core/templates/mail/html/installment_paid.html:235
+#: joanie/core/templates/mail/html/installment_paid.html:229
 #, python-format
 msgid " An amount of <strong>%(installment_amount)s</strong> has been debited on the credit card •••• •••• •••• %(credit_card_last_numbers)s. <br /> Currently, it remains <strong>%(remaining_balance_to_pay)s</strong> to be paid. The next installment will be debited on <strong>%(date_next_installment_to_pay)s</strong>. "
 msgstr " Un montant de <strong>%(installment_amount)s</strong> a été débité sur la carte de crédit •••• •••• •••• %(credit_card_last_numbers)s. <br /> Actuellement, il reste <strong>%(remaining_balance_to_pay)s</strong> à payer. La prochaine échéance sera débitée le <strong>%(date_next_installment_to_pay)s</strong>. "
 
-#: joanie/core/templates/mail/html/installment_paid.html:293
-#: joanie/core/templates/mail/html/installment_refused.html:269
-#: joanie/core/templates/mail/html/installment_reminder.html:269
-#: joanie/core/templates/mail/html/installments_fully_paid.html:293
-#: joanie/core/templates/mail/html/order_refunded.html:269
+#: joanie/core/templates/mail/html/installment_paid.html:287
+#: joanie/core/templates/mail/html/installment_refused.html:263
+#: joanie/core/templates/mail/html/installment_reminder.html:263
+#: joanie/core/templates/mail/html/installments_fully_paid.html:287
+#: joanie/core/templates/mail/html/order_refunded.html:263
 #: joanie/core/templates/mail/text/installment_paid.txt:22
 #: joanie/core/templates/mail/text/installment_refused.txt:19
 #: joanie/core/templates/mail/text/installment_reminder.txt:19
@@ -2851,31 +2851,31 @@ msgstr " Un montant de <strong>%(installment_amount)s</strong> a été débité 
 msgid " Withdrawn on %(installment_date)s "
 msgstr " Prélevée le %(installment_date)s "
 
+#: joanie/core/templates/mail/html/installment_paid.html:291
+#: joanie/core/templates/mail/html/installment_paid.html:293
+#: joanie/core/templates/mail/html/installment_paid.html:295
 #: joanie/core/templates/mail/html/installment_paid.html:297
 #: joanie/core/templates/mail/html/installment_paid.html:299
-#: joanie/core/templates/mail/html/installment_paid.html:301
-#: joanie/core/templates/mail/html/installment_paid.html:303
-#: joanie/core/templates/mail/html/installment_paid.html:305
+#: joanie/core/templates/mail/html/installment_refused.html:267
+#: joanie/core/templates/mail/html/installment_refused.html:269
+#: joanie/core/templates/mail/html/installment_refused.html:271
 #: joanie/core/templates/mail/html/installment_refused.html:273
 #: joanie/core/templates/mail/html/installment_refused.html:275
-#: joanie/core/templates/mail/html/installment_refused.html:277
-#: joanie/core/templates/mail/html/installment_refused.html:279
-#: joanie/core/templates/mail/html/installment_refused.html:281
+#: joanie/core/templates/mail/html/installment_reminder.html:267
+#: joanie/core/templates/mail/html/installment_reminder.html:269
+#: joanie/core/templates/mail/html/installment_reminder.html:271
 #: joanie/core/templates/mail/html/installment_reminder.html:273
 #: joanie/core/templates/mail/html/installment_reminder.html:275
-#: joanie/core/templates/mail/html/installment_reminder.html:277
-#: joanie/core/templates/mail/html/installment_reminder.html:279
-#: joanie/core/templates/mail/html/installment_reminder.html:281
+#: joanie/core/templates/mail/html/installments_fully_paid.html:291
+#: joanie/core/templates/mail/html/installments_fully_paid.html:293
+#: joanie/core/templates/mail/html/installments_fully_paid.html:295
 #: joanie/core/templates/mail/html/installments_fully_paid.html:297
 #: joanie/core/templates/mail/html/installments_fully_paid.html:299
-#: joanie/core/templates/mail/html/installments_fully_paid.html:301
-#: joanie/core/templates/mail/html/installments_fully_paid.html:303
-#: joanie/core/templates/mail/html/installments_fully_paid.html:305
+#: joanie/core/templates/mail/html/order_refunded.html:267
+#: joanie/core/templates/mail/html/order_refunded.html:269
+#: joanie/core/templates/mail/html/order_refunded.html:271
 #: joanie/core/templates/mail/html/order_refunded.html:273
 #: joanie/core/templates/mail/html/order_refunded.html:275
-#: joanie/core/templates/mail/html/order_refunded.html:277
-#: joanie/core/templates/mail/html/order_refunded.html:279
-#: joanie/core/templates/mail/html/order_refunded.html:281
 #: joanie/core/templates/mail/text/installment_paid.txt:26
 #: joanie/core/templates/mail/text/installment_paid.txt:30
 #: joanie/core/templates/mail/text/installment_paid.txt:34
@@ -2905,119 +2905,119 @@ msgstr " Prélevée le %(installment_date)s "
 msgid "%(state)s"
 msgstr "%(state)s"
 
-#: joanie/core/templates/mail/html/installment_paid.html:348
-#: joanie/core/templates/mail/html/installments_fully_paid.html:348
+#: joanie/core/templates/mail/html/installment_paid.html:342
+#: joanie/core/templates/mail/html/installments_fully_paid.html:342
 #, python-format
 msgid " See order details on your <a href=\"%(dashboard_order_link)s\">dashboard</a> "
 msgstr " Voir les détails de la commande sur votre <a href=\"%(dashboard_order_link)s\">tableau de bord</a> "
 
-#: joanie/core/templates/mail/html/installment_paid.html:378
-#: joanie/core/templates/mail/html/installment_refused.html:354
-#: joanie/core/templates/mail/html/installment_reminder.html:354
-#: joanie/core/templates/mail/html/installments_fully_paid.html:378
-#: joanie/core/templates/mail/html/invitation_to_sign_contract.html:265
-#: joanie/core/templates/mail/html/order_refunded.html:330
-#: joanie/core/templates/mail/html/order_validated.html:279
-#: joanie/core/templates/mail/html/quote_arrival.html:265
-#: joanie/core/templates/mail/html/withdrawal_confirmation.html:341
-#: joanie/core/templates/mail/html/withdrawal_rejection.html:319
-#: joanie/core/templates/mail/html/withdrawal_request.html:305
+#: joanie/core/templates/mail/html/installment_paid.html:372
+#: joanie/core/templates/mail/html/installment_refused.html:348
+#: joanie/core/templates/mail/html/installment_reminder.html:348
+#: joanie/core/templates/mail/html/installments_fully_paid.html:372
+#: joanie/core/templates/mail/html/invitation_to_sign_contract.html:259
+#: joanie/core/templates/mail/html/order_refunded.html:324
+#: joanie/core/templates/mail/html/order_validated.html:273
+#: joanie/core/templates/mail/html/quote_arrival.html:259
+#: joanie/core/templates/mail/html/withdrawal_confirmation.html:335
+#: joanie/core/templates/mail/html/withdrawal_rejection.html:313
+#: joanie/core/templates/mail/html/withdrawal_request.html:299
 #, python-format
 msgid "This mail has been sent to %(email)s by <a href=\"%(href)s\">%(name)s</a>"
 msgstr "Ce courriel a été envoyé à %(email)s par <a href=\"%(href)s\">%(name)s</a>"
 
-#: joanie/core/templates/mail/html/installment_refused.html:211
+#: joanie/core/templates/mail/html/installment_refused.html:205
 #, python-format
 msgid " For the course <strong>%(title)s</strong>, the %(targeted_installment_index)s installment debit has failed. <br /> We have tried to debit an amount of <strong>%(installment_amount)s</strong> on the credit card •••• •••• •••• %(credit_card_last_numbers)s. "
 msgstr " Pour le cours <strong>%(title)s</strong>, le prélèvement de la %(targeted_installment_index)s échéance a échoué. <br /> Nous avons essayé de prélever un montant de <strong>%(installment_amount)s</strong> avec la carte de crédit •••• •••• •••• %(credit_card_last_numbers)s. "
 
-#: joanie/core/templates/mail/html/installment_refused.html:324
+#: joanie/core/templates/mail/html/installment_refused.html:318
 #, python-format
 msgid " Please correct the failed payment as soon as possible using <a href=\"%(dashboard_order_link)s\">your dashboard</a>. "
 msgstr " Merci de régulariser le paiement en échec dès que possible depuis de <a href=\"%(dashboard_order_link)s\">votre tableau de bord</a>. "
 
-#: joanie/core/templates/mail/html/installment_reminder.html:211
+#: joanie/core/templates/mail/html/installment_reminder.html:205
 #, python-format
 msgid " For the course <strong>%(title)s</strong>, the %(targeted_installment_index)s installment will be withdrawn on %(days_until_debit)s days. <br /> We will try to debit an amount of <strong>%(installment_amount)s</strong> on the credit card •••• •••• •••• %(credit_card_last_numbers)s. "
 msgstr " Pour le cours <strong>%(title)s</strong>, la %(targeted_installment_index)s échéance sera prélevée dans %(days_until_debit)s jours. <br /> Nous tenterons de prélevée un montant de <strong>%(installment_amount)s</strong> avec la carte de crédit •••• •••• •••• %(credit_card_last_numbers)s. "
 
-#: joanie/core/templates/mail/html/installment_reminder.html:324
+#: joanie/core/templates/mail/html/installment_reminder.html:318
 #, python-format
 msgid " See order details on your dashboard : <a href=\"%(dashboard_order_link)s\">dashboard</a> "
 msgstr " Voir les détails de la commande sur votre <a href=\"%(dashboard_order_link)s\">tableau de bord</a> "
 
-#: joanie/core/templates/mail/html/installments_fully_paid.html:211
+#: joanie/core/templates/mail/html/installments_fully_paid.html:205
 #, python-format
 msgid " For the course <strong>%(title)s</strong>, we have just debited the last installment. Your order is now fully paid! "
 msgstr " Pour le cours <strong>%(title)s</strong>, nous venons de prélever la dernière échéance. Votre commande est maintenant entièrement payée ! "
 
-#: joanie/core/templates/mail/html/installments_fully_paid.html:235
+#: joanie/core/templates/mail/html/installments_fully_paid.html:229
 #, python-format
 msgid " An amount of <strong>%(installment_amount)s</strong> has been debited on the credit card •••• •••• •••• %(credit_card_last_numbers)s. <br /> "
 msgstr " Un montant de <strong>%(installment_amount)s</strong> a été prélevé avec la carte de crédit •••• •••• •••• %(credit_card_last_numbers)s. <br /> "
 
-#: joanie/core/templates/mail/html/invitation_to_sign_contract.html:211
+#: joanie/core/templates/mail/html/invitation_to_sign_contract.html:205
 #, python-format
 msgid " For your batch order with the course <strong>%(title)s</strong>, a contract awaits your signature. You will receive a separate email from our electronic signature provider containing a secure invitation link to review and electronically sign your documents. "
 msgstr " Pour votre commande groupée relative à la formation <strong>%(title)s</strong>, une convention attend votre signature. Vous recevrez un courriel distinct de notre prestataire de signature électronique contenant un lien d’invitation sécurisé pour consulter et signer vos documents. "
 
-#: joanie/core/templates/mail/html/invitation_to_sign_contract.html:235
+#: joanie/core/templates/mail/html/invitation_to_sign_contract.html:229
 #: joanie/core/templates/mail/text/invitation_to_sign_contract.txt:14
 msgid " If you have issues for signing the document, please contact the support team. "
 msgstr " En cas de difficulté lors de la signature du document, veuillez contacter l’équipe support. "
 
-#: joanie/core/templates/mail/html/order_refunded.html:211
+#: joanie/core/templates/mail/html/order_refunded.html:205
 #, python-format
 msgid " For the course <strong>%(title)s</strong>, the order has been refunded. <br /> We have refunded the following installments on the credit card used for the payment. <br /> The remaining installments have been canceled. "
 msgstr " Pour le cours <strong>%(title)s</strong>, la commande a été remboursée. <br /> Nous avons remboursé les échéances suivantes sur la carte de crédit utilisée lors du paiement. <br /> Les échéances non échues ont été annulées. "
 
-#: joanie/core/templates/mail/html/order_validated.html:188
+#: joanie/core/templates/mail/html/order_validated.html:182
 #: joanie/core/templates/mail/text/order_validated.txt:5
 #, python-format
 msgid "Hello %(name)s"
 msgstr "Bonjour %(name)s"
 
-#: joanie/core/templates/mail/html/order_validated.html:188
+#: joanie/core/templates/mail/html/order_validated.html:182
 #: joanie/core/templates/mail/text/order_validated.txt:5
 msgid "Hello"
 msgstr "Bonjour"
 
-#: joanie/core/templates/mail/html/order_validated.html:189
+#: joanie/core/templates/mail/html/order_validated.html:183
 #: joanie/core/templates/mail/text/order_validated.txt:6
 msgid "Thank you very much for your purchase!"
 msgstr "Merci beaucoup pour votre achat !"
 
-#: joanie/core/templates/mail/html/order_validated.html:216
+#: joanie/core/templates/mail/html/order_validated.html:210
 #: joanie/core/templates/mail/text/order_validated.txt:9
 msgid "Your order has been confirmed."
 msgstr "Votre commande a été confirmée."
 
-#: joanie/core/templates/mail/html/order_validated.html:222
+#: joanie/core/templates/mail/html/order_validated.html:216
 #, python-format
 msgid "You have bought <strong>%(title)s</strong> <br />for a price of <strong>%(total)s</strong> for %(number_of_seats)s seats. <br />Here are your <strong>single use vouchers</strong> :"
 msgstr "Vous avez acheté <strong>%(title)s</strong> <br />pour un montant de <strong>%(total)s</strong> pour %(number_of_seats)s places. <br />Voici vos <strong>coupons à usage unique</strong> :"
 
-#: joanie/core/templates/mail/html/order_validated.html:223
+#: joanie/core/templates/mail/html/order_validated.html:217
 #, python-format
 msgid "You have bought <strong>%(title)s</strong> <br />for a price of <strong>%(price)s</strong>."
 msgstr "Vous avez acheté <strong>%(title)s</strong> <br />pour un prix de <strong>%(price)s</strong>."
 
-#: joanie/core/templates/mail/html/order_validated.html:249
+#: joanie/core/templates/mail/html/order_validated.html:243
 #: joanie/core/templates/mail/text/order_validated.txt:21
 msgid "We wish you plenty of success in your training. 🎉"
 msgstr "Nous vous souhaitons beaucoup de succès dans votre formation. 🎉"
 
-#: joanie/core/templates/mail/html/quote_arrival.html:211
+#: joanie/core/templates/mail/html/quote_arrival.html:205
 #, python-format
 msgid " A new quote request for the company <strong>%(company_name)s</strong> (%(nb_seats)s seats) has arrived for the course <strong>%(title)s</strong>. "
 msgstr " Une nouvelle demande de devis pour l’organisme <strong>%(company_name)s</strong> (%(nb_seats)s places) a été reçue pour la formation <strong>%(title)s</strong>. "
 
-#: joanie/core/templates/mail/html/quote_arrival.html:235
+#: joanie/core/templates/mail/html/quote_arrival.html:229
 #: joanie/core/templates/mail/text/quote_arrival.txt:14
 msgid " Please go to your dashboard to manage it. "
 msgstr " Veuillez vous rendre sur votre tableau de bord pour l'éditer. "
 
-#: joanie/core/templates/mail/html/withdrawal_confirmation.html:211
+#: joanie/core/templates/mail/html/withdrawal_confirmation.html:205
 #, python-format
 msgid " We acknowledge receipt of your withdrawal request submitted on <strong>%(withdrawal_request_date)s</strong> for : <div>\n"
 "                                      <ul>\n"
@@ -3034,7 +3034,7 @@ msgstr " Nous accusons réception de votre demande de rétractation soumise le <
 "                                      </ul>\n"
 "                                    </div> "
 
-#: joanie/core/templates/mail/html/withdrawal_confirmation.html:217
+#: joanie/core/templates/mail/html/withdrawal_confirmation.html:211
 #, python-format
 msgid " We acknowledge receipt of your withdrawal request submitted on <strong>%(withdrawal_request_date)s</strong> for : <div>\n"
 "                                      <ul>\n"
@@ -3049,7 +3049,7 @@ msgstr " Nous accusons réception de votre demande de rétractation soumise le <
 "                                      </ul>\n"
 "                                    </div> "
 
-#: joanie/core/templates/mail/html/withdrawal_confirmation.html:222
+#: joanie/core/templates/mail/html/withdrawal_confirmation.html:216
 #, python-format
 msgid " <!--Support credential section--> A withdrawal request has been confirmed for the following order: <div>\n"
 "                                      <ul>\n"
@@ -3070,7 +3070,7 @@ msgstr " <!--Support credential section--> Une demande de rétractation a été 
 "                                      </ul>\n"
 "                                    </div> "
 
-#: joanie/core/templates/mail/html/withdrawal_confirmation.html:230
+#: joanie/core/templates/mail/html/withdrawal_confirmation.html:224
 #, python-format
 msgid " <!--Support certificate section--> A withdrawal request has been confirmed for the following order: <div>\n"
 "                                      <ul>\n"
@@ -3089,49 +3089,49 @@ msgstr " <!--Support certificate section--> Une demande de rétractation a été
 "                                      </ul>\n"
 "                                    </div> "
 
-#: joanie/core/templates/mail/html/withdrawal_confirmation.html:237
+#: joanie/core/templates/mail/html/withdrawal_confirmation.html:231
 #, python-format
 msgid " We inform you that the order <strong>'%(order_id)s'</strong> for the training <strong>%(title)s</strong> has been cancelled following a withdrawal request from the learner <strong>%(buyer_fullname)s</strong> (submitted on <strong>%(withdrawal_request_date)s</strong>). "
 msgstr " Nous vous informons que la commande <strong>'%(order_id)s'</strong> pour la formation <strong>%(title)s</strong> a été annulée suite à une demande de rétractation de la part du stagiaire <strong>%(buyer_fullname)s</strong> (soumise le <strong>%(withdrawal_request_date)s</strong>). "
 
-#: joanie/core/templates/mail/html/withdrawal_confirmation.html:261
+#: joanie/core/templates/mail/html/withdrawal_confirmation.html:255
 msgid " <!--Certificate product - Learner section--> This request has been processed, and your order has been cancelled accordingly. You may verify the status of your orders at any time via your dashboard. <br><br> Your refund will be processed as soon as possible and credited to the original payment method used. "
 msgstr " <!--Certificate product - Learner section--> Cette demande a été traitée, et votre commande a été annulée en conséquence. Vous pouvez consulter l’état de vos commandes à tout moment depuis votre tableau de bord. <br><br> Votre remboursement sera traité dans les meilleurs délais et crédité sur le compte de paiement utilisé initialement. "
 
-#: joanie/core/templates/mail/html/withdrawal_confirmation.html:261
+#: joanie/core/templates/mail/html/withdrawal_confirmation.html:255
 msgid " <!--Credential product - Learner section--> This request has been processed, and your order has been cancelled accordingly. You may verify the status of your orders at any time via your dashboard. "
 msgstr " <!--Diplômant product - Learner section--> Cette demande a été traitée, et votre commande a été annulée en conséquence. Vous pouvez consulter l’état de vos commandes à tout moment depuis votre tableau de bord. "
 
-#: joanie/core/templates/mail/html/withdrawal_confirmation.html:261
+#: joanie/core/templates/mail/html/withdrawal_confirmation.html:255
 msgid " <br> No further action is required on your part. "
 msgstr " <br> Aucune action supplémentaire n’est requise de votre part. "
 
-#: joanie/core/templates/mail/html/withdrawal_confirmation.html:285
+#: joanie/core/templates/mail/html/withdrawal_confirmation.html:279
 #: joanie/core/templates/mail/text/withdrawal_confirmation.txt:41
 msgid " Should you have any questions, please do not hesitate to contact our support team. "
 msgstr " Pour toute question, n’hésitez pas à contacter notre équipe support. "
 
-#: joanie/core/templates/mail/html/withdrawal_confirmation.html:285
+#: joanie/core/templates/mail/html/withdrawal_confirmation.html:279
 msgid " <!--Organization section--> Should you need additional information, please contact us. "
 msgstr " <!--Organization section--> Pour toute information complémentaire, n’hésitez pas à nous contacter. "
 
-#: joanie/core/templates/mail/html/withdrawal_confirmation.html:285
+#: joanie/core/templates/mail/html/withdrawal_confirmation.html:279
 #, python-format
 msgid " <!--Support section--> The <strong><a href=\"%(backoffice_dashboard_order_link)s\">order</a></strong> has been automatically cancelled in the backoffice. "
 msgstr " <!--Support section--> La <strong><a href=\"%(backoffice_dashboard_order_link)s\">commande</a></strong> a été automatiquement annulée dans le backoffice. "
 
-#: joanie/core/templates/mail/html/withdrawal_confirmation.html:309
+#: joanie/core/templates/mail/html/withdrawal_confirmation.html:303
 msgid " <strong>Action required</strong>: Please follow the refund procedure for this order. "
 msgstr " <strong>Action requise </strong>: Merci de suivre la procédure de remboursement pour cette commande. "
 
-#: joanie/core/templates/mail/html/withdrawal_confirmation.html:309
+#: joanie/core/templates/mail/html/withdrawal_confirmation.html:303
 #, python-format
 msgid " Best regards, <br>\n"
 "                                    %(signature_by)s "
 msgstr " Cordialement, <br>\n"
 "                                    %(signature_by)s "
 
-#: joanie/core/templates/mail/html/withdrawal_rejection.html:211
+#: joanie/core/templates/mail/html/withdrawal_rejection.html:205
 #, python-format
 msgid " <!--Support certificate case section--> The withdrawal request for: <div>\n"
 "                                      <ul>\n"
@@ -3149,7 +3149,7 @@ msgstr " <!--Support certificate case section--> La demande de rétractation pou
 "                                      </ul>\n"
 "                                    </div> "
 
-#: joanie/core/templates/mail/html/withdrawal_rejection.html:217
+#: joanie/core/templates/mail/html/withdrawal_rejection.html:211
 #, python-format
 msgid " After review by our support team, your withdrawal request submitted on %(withdrawal_requested_date)s for: <div>\n"
 "                                      <ul>\n"
@@ -3164,7 +3164,7 @@ msgstr " Après examen par notre équipe support, votre demande de rétractation
 "                                      </ul>\n"
 "                                    </div> a été refusée. "
 
-#: joanie/core/templates/mail/html/withdrawal_rejection.html:246
+#: joanie/core/templates/mail/html/withdrawal_rejection.html:240
 #, python-format
 msgid " <div>\n"
 "                                      <ul>\n"
@@ -3187,7 +3187,7 @@ msgstr " <div>\n"
 "                                    </div>\n"
 "                                    <br><br> Vous pouvez consulter les détails dans le <a href=\"%(backoffice_dashboard_order_link)s\">backoffice</a> "
 
-#: joanie/core/templates/mail/html/withdrawal_rejection.html:255
+#: joanie/core/templates/mail/html/withdrawal_rejection.html:249
 msgid " <div>\n"
 "                                      <ul>\n"
 "                                        <li>\n"
@@ -3205,14 +3205,14 @@ msgstr " <div>\n"
 "                                      </ul>\n"
 "                                    </div> "
 
-#: joanie/core/templates/mail/html/withdrawal_rejection.html:287
+#: joanie/core/templates/mail/html/withdrawal_rejection.html:281
 #, python-format
 msgid " <!--Learner section closing--> If you believe this decision is incorrect or need further clarification, please contact our support team. <br><br> Best regards, <br>\n"
 "                                    %(signature_by)s "
 msgstr " <!--Learner section closing--> Si vous estimez que cette décision est erronée ou souhaitez des éclaircissements, n’hésitez pas à contacter notre équipe support. <br><br> Cordialement, <br>\n"
 "                                    %(signature_by)s "
 
-#: joanie/core/templates/mail/html/withdrawal_request.html:211
+#: joanie/core/templates/mail/html/withdrawal_request.html:205
 #, python-format
 msgid " A withdrawal request has been submitted for: <div>\n"
 "                                      <ul>\n"
@@ -3229,7 +3229,7 @@ msgstr " Une demande de rétractation a été soumise pour : <div>\n"
 "                                      </ul>\n"
 "                                    </div> "
 
-#: joanie/core/templates/mail/html/withdrawal_request.html:217
+#: joanie/core/templates/mail/html/withdrawal_request.html:211
 #, python-format
 msgid " We acknowledge receipt of your withdrawal request for: <div>\n"
 "                                      <ul>\n"
@@ -3246,22 +3246,22 @@ msgstr " Nous accusons réception de votre demande de rétractation pour : <div>
 "                                    </div>\n"
 "                                    <br> Votre demande, soumise le <strong>%(withdrawal_request_date)s</strong>, et en cours de traitement. "
 
-#: joanie/core/templates/mail/html/withdrawal_request.html:248
+#: joanie/core/templates/mail/html/withdrawal_request.html:242
 msgid " <strong>Action required</strong>: Please review and validate the withdrawal in the backoffice. If the request is approved, ensure the refund is processed promptly. "
 msgstr " <strong>Action requise </strong>: Merci de vérifier et valider la rétractation dans le backoffice. Si la demande est acceptée, assurez-vous de traiter le remboursement dans la foulée. "
 
-#: joanie/core/templates/mail/html/withdrawal_request.html:248
+#: joanie/core/templates/mail/html/withdrawal_request.html:242
 msgid " Our team will review your request shortly. If approved, your refund will be processed promptly and credited to the original payment method used. <br><br> You will receive a confirmation once the review is complete. "
 msgstr " Notre équipe examinera votre demande dans les meilleurs délais. Si elle est acceptée, le remboursement sera effectué rapidement et crédité sur le compte de paiement utilisé initialement. <br><br> Vous recevrez une confirmation une fois la validation terminée. "
 
-#: joanie/core/templates/mail/html/withdrawal_request.html:272
+#: joanie/core/templates/mail/html/withdrawal_request.html:266
 #, python-format
 msgid " <!--Support section closing-->\n"
 "                                    <strong><a href=\"%(backoffice_dashboard_order_link)s\">Link to backoffice</a></strong> "
 msgstr " <!--Support section closing-->\n"
 "                                    <strong><a href=\"%(backoffice_dashboard_order_link)s\">Lien vers la commande dans le backoffice</a></strong> "
 
-#: joanie/core/templates/mail/html/withdrawal_request.html:273
+#: joanie/core/templates/mail/html/withdrawal_request.html:267
 #, python-format
 msgid " <!--Buyer section--> Best regards, <br>\n"
 "                                    %(signature_by)s "
