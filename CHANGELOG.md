@@ -8,6 +8,8 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [3.7.0] - 2026-12-10
+
 ### Changed
 
 - Transition from error to refused state the installment in
@@ -920,7 +922,8 @@ and this project adheres to
 - First working version serving sellable micro-credentials for multiple
   organizations synchronized to a remote catalog
 
-[unreleased]: https://github.com/openfun/joanie/compare/v3.6.0...main
+[unreleased]: https://github.com/openfun/joanie/compare/v3.7.0...main
+[3.7.0]: https://github.com/openfun/joanie/compare/v3.6.0...v3.7.0
 [3.6.0]: https://github.com/openfun/joanie/compare/v3.5.0...v3.6.0
 [3.5.0]: https://github.com/openfun/joanie/compare/v3.4.0...v3.5.0
 [3.3.0]: https://github.com/openfun/joanie/compare/v3.2.2...v3.3.0
