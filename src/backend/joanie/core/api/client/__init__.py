@@ -174,7 +174,10 @@ class OfferingViewSet(
             # an offering through its id
             filter_kwargs = {self.lookup_field: self.kwargs[lookup_url_kwarg]}
         obj = get_object_or_404(queryset, **filter_kwargs)
-
+        # Clear cache of course offerings to stay up to date every call
+        if obj.product.type == enums.PRODUCT_TYPE_CREDENTIAL:
+            for offering in obj.course.offerings.all():
+                offering.clear_cache()
         # May raise a permission denied
         self.check_object_permissions(self.request, obj)
 
@@ -191,7 +194,6 @@ class OfferingViewSet(
         only want to list offering to which the user has access.
         """
         queryset = super().get_queryset()
-
         if course_id := self.kwargs.get("course_id"):
             queryset = queryset.filter(**{self.course_lookup_filter: course_id})
 
@@ -571,6 +573,8 @@ class OrderViewSet(
         offering.refresh_from_db()
         visibility = None
         if offering.product.type == enums.PRODUCT_TYPE_CREDENTIAL:
+            for offering in serializer.instance.course.offerings.all():
+                offering.clear_cache()
             visibility = enums.COURSE_AND_SEARCH
         serialized_course_runs = get_serialized_course_runs(
             offering, visibility=visibility

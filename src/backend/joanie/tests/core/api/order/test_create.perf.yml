@@ -105,7 +105,16 @@ OrderCreateApiTest.test_api_order_create_authenticated_payment_binding:
 - db: 'SELECT # AS "a" FROM "joanie_offeringrule" INNER JOIN "joanie_order_offering_rules" ON ("joanie_offeringrule"."id" = "joanie_order_offering_rules"."offeringrule_id") WHERE "joanie_order_offering_rules"."order_id" = #::uuid LIMIT #'
 - db: 'SELECT ... FROM "joanie_course_product_relation" WHERE "joanie_course_product_relation"."id" = #::uuid LIMIT #'
 - db: 'SELECT ... FROM "joanie_product" WHERE "joanie_product"."id" = #::uuid LIMIT #'
-- db: 'SELECT ... FROM "joanie_course" WHERE "joanie_course"."id" = #::uuid LIMIT #'
+- db: 'SELECT ... FROM "joanie_course_product_relation" WHERE "joanie_course_product_relation"."course_id" = #::uuid ORDER BY "joanie_course_product_relation"."created_on" DESC'
+- cache|delete: CourseProductRelation-#-#.#-en-us
+- cache|delete: OfferingLightSerializer-#-#.#-en-us
+- cache|delete: OfferingSerializer-#-#.#-en-us
+- cache|delete: ProductRelationSerializer-#-#.#-en-us
+- cache|delete: CourseProductRelation-#-#.#-fr-fr
+- cache|delete: OfferingLightSerializer-#-#.#-fr-fr
+- cache|delete: OfferingSerializer-#-#.#-fr-fr
+- cache|delete: ProductRelationSerializer-#-#.#-fr-fr
+- db: 'SELECT ... FROM "joanie_product" WHERE "joanie_product"."id" = #::uuid LIMIT #'
 - db: 'SELECT ... FROM "joanie_course_run" WHERE "joanie_course_run"."course_id" = #::uuid ORDER BY "joanie_course_run"."created_on" DESC'
 - db: 'SELECT ... FROM "joanie_certificate" WHERE "joanie_certificate"."order_id" = #::uuid LIMIT #'
 - cache|get: parler.core.CourseTranslation.#.en-us
