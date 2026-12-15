@@ -328,6 +328,9 @@ class Demo:
             is_staff=True,
             is_superuser=True,
         )
+        admin.first_name = "John"
+        admin.last_name = "Doe"
+        admin.save(update_fields=["first_name", "last_name"])
 
         # Create an organization
         other_owners = factories.UserFactory.create_batch(
@@ -738,7 +741,9 @@ class Demo:
             is_staff=True,
             is_superuser=True,
         )
-
+        admin.first_name = "John"
+        admin.last_name = "Doe"
+        admin.save(update_fields=["first_name", "last_name"])
         # Create an organization
         email = settings.DEVELOPER_EMAIL
         email_user, email_domain = email.split("@")
