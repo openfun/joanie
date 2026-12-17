@@ -11,6 +11,8 @@ and this project adheres to
 
 ### Fixed
 
+- Use gunicorn threaded workers to stop large CSV exports
+  from being truncated by the worker timeout
 - Synchronize offering when an order takes or releases a seat
   of an offering rule
 - Only synchronize course runs targeted by a credential product
