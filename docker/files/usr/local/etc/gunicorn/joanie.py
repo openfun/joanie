@@ -7,6 +7,10 @@ python_path = "/app"
 graceful_timeout = 90
 timeout = 90
 workers = 3
+# Threaded workers keep notifying the arbiter during long streaming responses
+# (e.g. CSV exports), so they are not killed by `timeout` mid-stream.
+worker_class = "gthread"
+threads = 4
 
 # Logging
 # Using '-' for the access log file makes gunicorn log accesses to stdout
