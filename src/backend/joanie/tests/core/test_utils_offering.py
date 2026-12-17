@@ -12,13 +12,13 @@ from joanie.core.utils import webhooks
 from joanie.core.utils.offering import (
     get_generated_certificates,
     get_orders,
-    get_serialized_course_runs,
     synchronize_offerings,
 )
+from joanie.core.utils.offering_serialization import get_serialized_course_runs
 from joanie.tests.base import LoggingTestCase
 
 
-class UtilsCourseProductRelationTestCase(LoggingTestCase):
+class UtilsOfferingTestCase(LoggingTestCase):
     """Test suite utility methods for offering to get orders and certificates"""
 
     maxDiff = None

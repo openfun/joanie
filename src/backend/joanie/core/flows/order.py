@@ -17,7 +17,7 @@ from joanie.core.utils.emails import (
     send_withdrawal_rejection,
     send_withdrawal_request,
 )
-from joanie.core.utils.offering import get_serialized_course_runs
+from joanie.core.utils.offering_serialization import get_serialized_course_runs
 from joanie.core.utils.payment_schedule import (
     has_installment_paid,
     has_installments_to_debit,
@@ -579,5 +579,8 @@ class OrderFlow:
                 if offering.product.type == enums.PRODUCT_TYPE_CREDENTIAL:
                     visibility = enums.COURSE_AND_SEARCH
                 webhooks.synchronize_course_runs(
-                    get_serialized_course_runs(offering, visibility=visibility)
+                    get_serialized_course_runs(
+                        offering=offering,
+                        visibility=visibility,
+                    )
                 )
