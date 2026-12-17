@@ -11,11 +11,13 @@ from sentry_sdk import capture_exception
 from viewflow import fsm
 
 from joanie.core import enums
+from joanie.core.utils import webhooks
 from joanie.core.utils.emails import (
     send_withdrawal_confirmation,
     send_withdrawal_rejection,
     send_withdrawal_request,
 )
+from joanie.core.utils.offering import get_serialized_course_runs
 from joanie.core.utils.payment_schedule import (
     has_installment_paid,
     has_installments_to_debit,
@@ -386,8 +388,8 @@ class OrderFlow:
                 return
 
     @state.on_success()
-    # ruff: noqa: PLR0912
-    def _post_transition_success(self, descriptor, source, target, **kwargs):  # pylint: disable=unused-argument, too-many-branches
+    # ruff: noqa: PLR0912, PLR0915
+    def _post_transition_success(self, descriptor, source, target, **kwargs):  # pylint: disable=unused-argument, too-many-branches, too-many-statements, too-many-locals
         """Post transition actions"""
         self.instance.save()
         # When an order's subscription is confirmed, we send an email to the user about the
@@ -566,3 +568,16 @@ class OrderFlow:
             CourseProductRelation.objects.filter(
                 product_id=self.instance.product_id, course_id=course_id
             ).update(updated_on=timezone.now())
+
+            # Sync discount and remaining seats when a seat is taken or released
+            seat_states = (*enums.ORDER_STATES_BINDING, enums.ORDER_STATE_TO_OWN)
+            if (source in seat_states) != (target in seat_states):
+                offering = CourseProductRelation.objects.get(
+                    product_id=self.instance.product_id, course_id=course_id
+                )
+                visibility = None
+                if offering.product.type == enums.PRODUCT_TYPE_CREDENTIAL:
+                    visibility = enums.COURSE_AND_SEARCH
+                webhooks.synchronize_course_runs(
+                    get_serialized_course_runs(offering, visibility=visibility)
+                )

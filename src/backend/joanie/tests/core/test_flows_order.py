@@ -21,6 +21,7 @@ from viewflow.fsm import TransitionNotAllowed
 from joanie.core import enums, exceptions, factories
 from joanie.core.factories import CourseRunFactory
 from joanie.core.models import CourseState, Enrollment
+from joanie.core.utils import webhooks
 from joanie.lms_handler import LMSHandler
 from joanie.lms_handler.backends.dummy import DummyLMSBackend
 from joanie.lms_handler.backends.openedx import (
@@ -1904,3 +1905,45 @@ class OrderFlowsTestCase(LoggingTestCase):
         self.assertEqual(len(mail.outbox), 2)
         self.assertEqual(mail.outbox[0].to[0], order.owner.email)
         self.assertEqual(mail.outbox[1].to[0], "johndoe@support.acme")
+
+    @mock.patch.object(webhooks, "synchronize_course_runs")
+    def test_flows_order_synchronize_offering_when_seat_taken_or_released(
+        self, mock_sync
+    ):
+        """
+        When an order takes or releases the last seat of a discounted offering rule,
+        the offering should be synchronized with or without the discounted price.
+        """
+        run = factories.CourseRunFactory(state=CourseState.ONGOING_OPEN)
+        offering = factories.OfferingFactory(
+            course=run.course,
+            product__type=enums.PRODUCT_TYPE_CREDENTIAL,
+            product__price=100,
+            product__target_courses=[run.course],
+        )
+        offering_rule = factories.OfferingRuleFactory(
+            course_product_relation=offering,
+            discount=factories.DiscountFactory(rate=0.1),
+            nb_seats=1,
+        )
+        order = factories.OrderFactory(
+            course=offering.course,
+            product=offering.product,
+            offering_rules=[offering_rule],
+            state=enums.ORDER_STATE_TO_SAVE_PAYMENT_METHOD,
+            credit_card=CreditCardFactory(),
+        )
+        mock_sync.reset_mock()
+
+        # The last seat is taken: the discount is removed
+        order.flow.pending()
+
+        mock_sync.assert_called_once()
+        self.assertIsNone(mock_sync.call_args[0][0][0]["discounted_price"])
+
+        # The seat is released: the discount is back
+        mock_sync.reset_mock()
+        order.flow.cancel()
+
+        mock_sync.assert_called_once()
+        self.assertEqual(mock_sync.call_args[0][0][0]["discounted_price"], 90)
