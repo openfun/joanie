@@ -8,7 +8,7 @@ from django.core.exceptions import ValidationError
 
 from joanie.core import enums, models
 from joanie.core.utils import webhooks
-from joanie.core.utils.offering import get_serialized_course_runs
+from joanie.core.utils.offering_serialization import get_serialized_course_runs
 from joanie.core.utils.product import synchronize_product_course_runs
 
 logger = logging.getLogger(__name__)

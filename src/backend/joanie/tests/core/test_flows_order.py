@@ -6,6 +6,7 @@ Test suite for order flows.
 import json
 import uuid
 from datetime import date
+from decimal import Decimal
 from http import HTTPStatus
 from unittest import mock
 
@@ -1906,9 +1907,14 @@ class OrderFlowsTestCase(LoggingTestCase):
         self.assertEqual(mail.outbox[0].to[0], order.owner.email)
         self.assertEqual(mail.outbox[1].to[0], "johndoe@support.acme")
 
-    @mock.patch.object(webhooks, "synchronize_course_runs")
+    @override_settings(
+        COURSE_WEB_HOOKS=[
+            {"url": "http://richie.education/webhook", "secret": "abc"},
+        ]
+    )
+    @mock.patch.object(webhooks.session, "post")
     def test_flows_order_synchronize_offering_when_seat_taken_or_released(
-        self, mock_sync
+        self, mock_webhook_session_post
     ):
         """
         When an order takes or releases the last seat of a discounted offering rule,
@@ -1933,17 +1939,19 @@ class OrderFlowsTestCase(LoggingTestCase):
             state=enums.ORDER_STATE_TO_SAVE_PAYMENT_METHOD,
             credit_card=CreditCardFactory(),
         )
-        mock_sync.reset_mock()
+        mock_webhook_session_post.reset_mock()
 
         # The last seat is taken: the discount is removed
         order.flow.pending()
 
-        mock_sync.assert_called_once()
-        self.assertIsNone(mock_sync.call_args[0][0][0]["discounted_price"])
+        mock_webhook_session_post.assert_called_once()
+        payload = json.loads(mock_webhook_session_post.call_args.kwargs["data"])
+        self.assertIsNone(payload[0]["discounted_price"])
 
         # The seat is released: the discount is back
-        mock_sync.reset_mock()
+        mock_webhook_session_post.reset_mock()
         order.flow.cancel()
 
-        mock_sync.assert_called_once()
-        self.assertEqual(mock_sync.call_args[0][0][0]["discounted_price"], 90)
+        mock_webhook_session_post.assert_called_once()
+        payload = json.loads(mock_webhook_session_post.call_args.kwargs["data"])
+        self.assertEqual(Decimal(str(payload[0]["discounted_price"])), Decimal("90"))
