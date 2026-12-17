@@ -11,6 +11,8 @@ and this project adheres to
 
 ### Fixed
 
+- Synchronize offering when an order takes or releases a seat
+  of an offering rule
 - Only synchronize course runs targeted by a credential product
   when synchronizing an offering
 - Only synchronize course runs and products that are related on saved course run
