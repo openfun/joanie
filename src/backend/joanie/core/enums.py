@@ -328,3 +328,6 @@ BATCH_ORDER_PAYMENT_METHOD_CHOICES = (
 # For Quotes of batch orders
 QUOTE_DEFAULT = "quote_default"
 QUOTE_NAME_CHOICES = ((QUOTE_DEFAULT, _("Quote Default")),)
+
+# LMS group course name
+MOODLE_CERTIFICATE_GROUP = "certificate"

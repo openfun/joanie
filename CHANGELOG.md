@@ -8,6 +8,11 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- Create group and add user for product certificate order
+  in moodle LMS backend
+
 ### Changed
 
 - Transition from error to refused state the installment in
