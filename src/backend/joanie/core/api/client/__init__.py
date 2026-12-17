@@ -48,7 +48,8 @@ from joanie.core.utils.batch_order import (
     validate_success_payment,
 )
 from joanie.core.utils.discount import calculate_price
-from joanie.core.utils.offering import get_deep_link, get_serialized_course_runs
+from joanie.core.utils.offering import get_deep_link
+from joanie.core.utils.offering_serialization import get_serialized_course_runs
 from joanie.core.utils.order import (
     get_prepaid_order,
     verify_voucher,
