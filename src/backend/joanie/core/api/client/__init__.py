@@ -1385,7 +1385,11 @@ class OrganizationViewSet(
                 status=HTTPStatus.UNPROCESSABLE_ENTITY,
             )
 
-        batch_order.freeze_total(total)
+        forced_to_be_free = False
+        if total == 0:
+            forced_to_be_free = True
+
+        batch_order.freeze_total(total, forced_to_be_free)
 
         return Response(status=HTTPStatus.OK)
 
