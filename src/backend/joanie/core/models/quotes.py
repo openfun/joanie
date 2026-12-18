@@ -246,12 +246,12 @@ class Quote(BaseModel):
         """
         return self.is_signed_by_organization and self.has_purchase_order
 
-    def update_context(self, batch_order_created_on_date=False):
+    def update_context(self, batch_order_created_on_date=False, is_free=False):
         """
         Update the context of the quote once the total of the related batch order
         is set. Otherwise, if the total is not yet set, it raises an error.
         """
-        if not self.has_total:
+        if not is_free and not self.has_total:
             raise ValidationError("Quote's context cannot be updated.")
         self.context = quote_utility.generate_document_context(
             self.batch_order.relation.product.quote_definition, self.batch_order

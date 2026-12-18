@@ -2511,7 +2511,7 @@ class BatchOrder(BaseModel):
         except Contract.DoesNotExist:
             return False
 
-    def freeze_total(self, total):
+    def freeze_total(self, total, is_free=False):
         """
         Freeze the total price for the batch order. It can only be done when the quote's
         batch order is signed by the organization. When the batch order payment method is
@@ -2522,7 +2522,7 @@ class BatchOrder(BaseModel):
         self.total = round(Money(total).as_decimal(), 2)
         self.create_main_invoice()
         self.save(update_fields=["total"])
-        self.quote.update_context()
+        self.quote.update_context(is_free=is_free)
 
         if not self.uses_purchase_order:
             self.flow.update()
