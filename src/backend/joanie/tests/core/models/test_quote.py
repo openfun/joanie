@@ -165,7 +165,7 @@ class QuoteModelsTestCase(LoggingTestCase):
 
         self.assertFalse(quote.has_total)
 
-        quote.batch_order.freeze_total("123.45")
+        quote.batch_order.freeze_total("123.45", forced_to_be_free=False)
 
         self.assertTrue(quote.has_total)
 
