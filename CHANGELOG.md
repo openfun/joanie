@@ -8,6 +8,9 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Security
+
+- Upgrade Node.js to 24.22.1 to fix a security vulnerability
 
 ### Fixed
 
