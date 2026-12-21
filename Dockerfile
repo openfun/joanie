@@ -24,7 +24,7 @@ RUN mkdir /install && \
 
 
 # ---- mails ----
-FROM node:24.21-slim AS mail-builder
+FROM node:24.22.1-slim AS mail-builder
 
 COPY ./src/mail /mail/app
 
