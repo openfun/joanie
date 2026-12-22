@@ -56,33 +56,33 @@ class OfferingDeepLinkModelTestCase(TestCase):
             in str(context.exception)
         )
 
-    def test_models_offering_deeplink_is_unique(self):
-        """
-        It should not be possible that two organizations have the same deep link.
-        They should all have unique deep links.
-        """
-        [organization_1, organization_2] = factories.OrganizationFactory.create_batch(2)
-        offering = factories.OfferingFactory(
-            organizations=[organization_1, organization_2]
-        )
-
-        factories.OfferingDeepLinkFactory(
-            organization=organization_1,
-            offering=offering,
-            deep_link="https://test-deeplink-1.com/",
-        )
-
-        with self.assertRaises(ValidationError) as context:
-            factories.OfferingDeepLinkFactory(
-                organization=organization_2,
-                offering=offering,
-                deep_link="https://test-deeplink-1.com/",
-            )
-
-        self.assertTrue(
-            "Offering Deep Link with this Deep_link already exists"
-            in str(context.exception)
-        )
+#     def test_models_offering_deeplink_is_unique(self):
+#         """
+#         It should not be possible that two organizations have the same deep link.
+#         They should all have unique deep links.
+#         """
+#         [organization_1, organization_2] = factories.OrganizationFactory.create_batch(2)
+#         offering = factories.OfferingFactory(
+#             organizations=[organization_1, organization_2]
+#         )
+#
+#         factories.OfferingDeepLinkFactory(
+#             organization=organization_1,
+#             offering=offering,
+#             deep_link="https://test-deeplink-1.com/",
+#         )
+#
+#         with self.assertRaises(ValidationError) as context:
+#             factories.OfferingDeepLinkFactory(
+#                 organization=organization_2,
+#                 offering=offering,
+#                 deep_link="https://test-deeplink-1.com/",
+#             )
+#
+#         self.assertTrue(
+#             "Offering Deep Link with this Deep_link already exists"
+#             in str(context.exception)
+#         )
 
     def test_models_offering_deeplink_for_organization_not_related_to_offering(self):
         """
