@@ -218,3 +218,64 @@ class BatchOrdersAdminConfirmQuoteApiTestCase(BaseAPITestCase):
                     self.assertEqual(batch_order.state, enums.BATCH_ORDER_STATE_QUOTED)
                 else:
                     self.assertEqual(batch_order.state, enums.BATCH_ORDER_STATE_TO_SIGN)
+
+    def test_api_admin_batch_order_confirm_quote_not_a_positive_number(self):
+        """
+        Authenticated admin user should not be able to confirm a quote if the total
+        value is not an integer.
+        """
+        user = factories.UserFactory(is_staff=True, is_superuser=True)
+        self.client.login(username=user.username, password="password")
+
+        for value in ["NaN", "-1", "-100", "abcde", "free"]:
+            with self.subTest(value=value):
+                batch_order = factories.BatchOrderFactory(
+                    nb_seats=1,
+                    state=enums.BATCH_ORDER_STATE_ASSIGNED,
+                    payment_method=enums.BATCH_ORDER_WITH_BANK_TRANSFER,
+                )
+
+                response = self.client.patch(
+                    f"/api/v1.0/admin/batch-orders/{batch_order.id}/confirm-quote/",
+                    content_type="application/json",
+                    data={"total": value},
+                )
+
+                self.assertStatusCodeEqual(response, HTTPStatus.BAD_REQUEST)
+                self.assertEqual(
+                    {"detail": "Total must be a positive number or zero."},
+                    response.json(),
+                )
+
+    def test_api_admin_batch_order_confirm_quote_total_amount_is_zero(self):
+        """
+        Authenticated admin user should be able to confirm a quote with a total at 0.
+        Once the request is confirmed, we should find the value 0.00 into the quote's context.
+        """
+        user = factories.UserFactory(is_staff=True, is_superuser=True)
+        self.client.login(username=user.username, password="password")
+
+        for value in [0, "0", "0.00"]:
+            with self.subTest(value=value):
+                batch_order = factories.BatchOrderFactory(
+                    nb_seats=1,
+                    state=enums.BATCH_ORDER_STATE_ASSIGNED,
+                    payment_method=enums.BATCH_ORDER_WITH_BANK_TRANSFER,
+                )
+
+                response = self.client.patch(
+                    f"/api/v1.0/admin/batch-orders/{batch_order.id}/confirm-quote/",
+                    content_type="application/json",
+                    data={"total": value},
+                )
+
+                self.assertStatusCodeEqual(response, HTTPStatus.OK)
+
+                batch_order.refresh_from_db()
+                main_invoice = batch_order.main_invoice
+
+                self.assertEqual(
+                    "0.00", batch_order.quote.context["batch_order"]["total"]
+                )
+                self.assertEqual(D("0.00"), batch_order.total)
+                self.assertEqual(D("0.00"), main_invoice.total)

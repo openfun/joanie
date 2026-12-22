@@ -4,6 +4,7 @@ Admin API Endpoints
 
 # pylint:disable=too-many-lines
 import io
+from decimal import Decimal, InvalidOperation
 from http import HTTPStatus
 
 from django.core.cache import cache
@@ -1121,12 +1122,24 @@ class BatchOrderViewSet(
             raise ValidationError(_("Quote is already signed, and total is frozen."))
 
         total = request.data.get("total")
-        if not total:
+        if total is None or total == "":
             raise ValidationError(
                 _("Missing total value. It's required to confirm quote.")
             )
 
-        batch_order.freeze_total(total)
+        try:
+            total = Decimal(str(total))
+        except InvalidOperation:
+            total = None
+
+        if total is None or not total.is_finite() or total < 0:
+            return Response(
+                {"detail": _("Total must be a positive number or zero.")},
+                status=HTTPStatus.BAD_REQUEST,
+            )
+
+        is_free = total == 0
+        batch_order.freeze_total(total, is_free)
 
         return Response(status=HTTPStatus.OK)
 

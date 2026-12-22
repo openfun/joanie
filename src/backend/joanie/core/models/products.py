@@ -2491,7 +2491,7 @@ class BatchOrder(BaseModel):
             )
             # Generate the quote's context before create
             self.quote.context = quote_utility.generate_document_context(
-                self.relation.product.quote_definition, self
+                self.relation.product.quote_definition, self, is_free=False
             )
             self.quote.save()
 
