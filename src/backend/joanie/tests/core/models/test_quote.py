@@ -174,6 +174,14 @@ class QuoteModelsTestCase(LoggingTestCase):
         When the quote's batch order has a total, the context should be update with the total
         value. Otherwise, when the total is not set, the actual context should be returned.
         """
+        free_batch_order = BatchOrderFactory(state=enums.BATCH_ORDER_STATE_ASSIGNED)
+
+        free_batch_order.freeze_total("0", is_free=True)
+
+        self.assertEqual(
+            free_batch_order.quote.context.get("batch_order").get("total"), "0.00"
+        )
+
         batch_order = BatchOrderFactory(state=enums.BATCH_ORDER_STATE_QUOTED)
 
         with self.assertRaises(ValidationError) as context:

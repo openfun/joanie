@@ -254,7 +254,9 @@ class Quote(BaseModel):
         if not is_free and not self.has_total:
             raise ValidationError("Quote's context cannot be updated.")
         self.context = quote_utility.generate_document_context(
-            self.batch_order.relation.product.quote_definition, self.batch_order
+            self.batch_order.relation.product.quote_definition,
+            self.batch_order,
+            is_free,
         )
         if batch_order_created_on_date:
             self.context["quote"]["issued_on"] = formats.date_format(
