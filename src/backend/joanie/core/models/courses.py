@@ -956,7 +956,6 @@ class OfferingDeepLink(BaseModel):
         help_text=_(
             "Deep link of an offering where a learner can subscribe with an external link."
         ),
-        unique=True,
         blank=False,
         null=False,
     )
@@ -1005,6 +1004,12 @@ class OfferingDeepLink(BaseModel):
             raise ValidationError(
                 _("Only product type credentials are allowed to have deep link.")
             )
+        # TODO : continue from here
+        if self.__class__.objects.filter(deep_link=self.deep_link).exists():
+            if self.__class__.objects.filter(offering__course=self.offering.course).exists():
+                logger.info("Hello deep link exists for new course")
+                # Here you should check if the product (self.offering.product) is in relation
+                # with the same course at least
 
         return super().clean()
 
