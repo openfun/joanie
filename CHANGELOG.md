@@ -11,6 +11,7 @@ and this project adheres to
 ### Security
 
 - Upgrade Node.js to 24.22.1 to fix a security vulnerability
+- Upgrade Brotli to 1.2.1 to fix CVE-2026-111497
 
 ### Fixed
 
