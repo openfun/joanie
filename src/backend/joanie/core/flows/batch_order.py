@@ -9,6 +9,7 @@ from viewflow import fsm
 
 from joanie.core import enums
 from joanie.core.tasks import generate_orders_and_send_vouchers_task
+from joanie.core.utils.batch_order import validate_success_payment
 
 logger = logging.getLogger(__name__)
 
@@ -225,6 +226,19 @@ class BatchOrderFlow:
             and (self.instance.uses_purchase_order or self.instance.uses_bank_transfer)
         )
         if should_generate_orders:
+            generate_orders_and_send_vouchers_task.delay(
+                batch_order_id=str(self.instance.id)
+            )
+
+        # Batch order that is free of purchase - Generate their orders immediately
+        should_generate_orders_for_free = (
+            source in [enums.BATCH_ORDER_STATE_SIGNING, enums.BATCH_ORDER_STATE_PENDING]
+            and target in [enums.BATCH_ORDER_STATE_COMPLETED]
+            and self.instance.is_free
+        )
+        if should_generate_orders_for_free:
+            # We should generate the child invoice and the transaction marked at 0
+            validate_success_payment(self.instance)
             generate_orders_and_send_vouchers_task.delay(
                 batch_order_id=str(self.instance.id)
             )

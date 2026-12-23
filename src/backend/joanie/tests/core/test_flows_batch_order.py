@@ -2,6 +2,8 @@
 Test suite for Batch order flows.
 """
 
+from decimal import Decimal
+
 from django.utils import timezone
 
 from viewflow import fsm
@@ -12,6 +14,7 @@ from joanie.payment.factories import (
     InvoiceFactory,
     TransactionFactory,
 )
+from joanie.payment.models import Transaction
 from joanie.tests.base import LoggingTestCase
 
 
@@ -291,3 +294,65 @@ class BatchOrderFlowsTestCase(LoggingTestCase):
 
         self.assertEqual(batch_order.state, enums.BATCH_ORDER_STATE_COMPLETED)
         self.assertTrue(batch_order.has_orders_generated)
+
+    def test_flow_batch_order_generate_orders_when_batch_order_is_free(self):
+        """
+        The transition to completed for batch orders that are free should
+        generate the orders once they've reached `completed` state
+        """
+        for payment_method, _ in enums.BATCH_ORDER_PAYMENT_METHOD_CHOICES:
+            if payment_method == enums.BATCH_ORDER_WITH_PURCHASE_ORDER:
+                continue
+            with self.subTest(payment_method=payment_method):
+                batch_order = factories.BatchOrderFactory(
+                    state=enums.BATCH_ORDER_STATE_QUOTED,
+                    payment_method=payment_method,
+                )
+
+                batch_order.freeze_total("0", is_free=True)
+                batch_order.submit_for_signature()
+                batch_order.refresh_from_db()
+
+                # We should find the child invoice and the related Transaction marked at 0
+                self.assertEqual(batch_order.invoices.count(), 2)
+                transaction = Transaction.objects.get(
+                    invoice=batch_order.invoices.first(), invoice__parent__isnull=True
+                )
+
+                self.assertEqual(transaction.total, Decimal("0.00"))
+                self.assertEqual(batch_order.state, enums.BATCH_ORDER_STATE_COMPLETED)
+                self.assertTrue(batch_order.has_orders_generated)
+
+    def test_flow_batch_order_generate_orders_when_batch_order_is_free_with_purchase_order(
+        self,
+    ):
+        """
+        The transition to completed for batch orders that are free should
+        generate the orders once they've reached `completed` state once the purchase
+        order reference is set.
+        """
+        batch_order = factories.BatchOrderFactory(
+            state=enums.BATCH_ORDER_STATE_QUOTED,
+            payment_method=enums.BATCH_ORDER_WITH_PURCHASE_ORDER,
+        )
+
+        batch_order.freeze_total("0", is_free=True)
+        # Simulate that we have received the purchase order
+        batch_order.quote.tag_has_purchase_order(
+            purchase_order_reference="test_reference"
+        )
+        self.assertTrue(batch_order.has_orders_generated)
+        self.assertEqual(batch_order.state, enums.BATCH_ORDER_STATE_TO_SIGN)
+
+        # Submit for signature the convention, should transition `signing``
+        batch_order.submit_for_signature()
+
+        batch_order.refresh_from_db()
+        self.assertEqual(batch_order.state, enums.BATCH_ORDER_STATE_COMPLETED)
+
+        # We should find the child invoice and the related Transaction marked at 0
+        self.assertEqual(batch_order.invoices.count(), 2)
+        transaction = Transaction.objects.get(
+            invoice=batch_order.invoices.first(), invoice__parent__isnull=True
+        )
+        self.assertEqual(transaction.total, Decimal("0.00"))

@@ -169,6 +169,25 @@ class QuoteModelsTestCase(LoggingTestCase):
 
         self.assertTrue(quote.has_total)
 
+    def test_models_quote_property_has_total_on_free_batch_order(self):
+        """
+        When the batch order is free, unless the state is in draft and canceled, it should
+        be considered has having a total when it's set to "0.00" in the context
+        """
+        for state, _ in enums.BATCH_ORDER_STATE_CHOICES:
+            for payment_method, _ in enums.BATCH_ORDER_PAYMENT_METHOD_CHOICES:
+                with self.subTest(state=state, payment_method=payment_method):
+                    if state in [
+                        enums.BATCH_ORDER_STATE_DRAFT,
+                        enums.BATCH_ORDER_STATE_CANCELED,
+                    ]:
+                        continue
+                    batch_order = BatchOrderFactory(
+                        state=state, payment_method=payment_method
+                    )
+                    batch_order.freeze_total(0, is_free=True)
+                    self.assertTrue(batch_order.quote.has_total)
+
     def test_models_quote_update_context(self):
         """
         When the quote's batch order has a total, the context should be update with the total

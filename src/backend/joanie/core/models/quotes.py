@@ -236,6 +236,8 @@ class Quote(BaseModel):
         no discount applicable. Otherwise, when the total is not set, this comparison should
         return False.
         """
+        if self.context and self.batch_order.total == 0:
+            return self.batch_order.is_free
         return self.batch_order.total > 0
 
     @property
