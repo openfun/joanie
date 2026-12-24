@@ -2491,7 +2491,7 @@ class BatchOrder(BaseModel):
             )
             # Generate the quote's context before create
             self.quote.context = quote_utility.generate_document_context(
-                self.relation.product.quote_definition, self
+                self.relation.product.quote_definition, self, is_free=False
             )
             self.quote.save()
 
@@ -2511,7 +2511,7 @@ class BatchOrder(BaseModel):
         except Contract.DoesNotExist:
             return False
 
-    def freeze_total(self, total):
+    def freeze_total(self, total, is_free=False):
         """
         Freeze the total price for the batch order. It can only be done when the quote's
         batch order is signed by the organization. When the batch order payment method is
@@ -2522,7 +2522,7 @@ class BatchOrder(BaseModel):
         self.total = round(Money(total).as_decimal(), 2)
         self.create_main_invoice()
         self.save(update_fields=["total"])
-        self.quote.update_context()
+        self.quote.update_context(is_free=is_free)
 
         if not self.uses_purchase_order:
             self.flow.update()
@@ -2650,9 +2650,11 @@ class BatchOrder(BaseModel):
         transitions to `pending`.
         """
         self.flow.update()
-        if self.uses_purchase_order:
+        if self.uses_purchase_order or self.is_free:
             # Transition to `signing` state now and second call is to `completed`
+            logger.info("batch_order state before last update flow %s", self.state)
             self.flow.update()
+            logger.info("batch_order state after last update flow %s", self.state)
 
     def abort_signing_procedure(self):
         """
@@ -2787,6 +2789,19 @@ class BatchOrder(BaseModel):
         ]
 
     @property
+    def is_free(self) -> bool:
+        """Returns boolean value whether the batch order is free no matter the payment method."""
+        if self.state in [
+            enums.BATCH_ORDER_STATE_DRAFT,
+            enums.BATCH_ORDER_STATE_CANCELED,
+        ]:
+            return False
+        return (
+            self.total == 0
+            and self.quote.context.get("batch_order").get("total") == "0.00"
+        )
+
+    @property
     def is_paid(self) -> bool:
         """
         Return boolean value whether the batch order is fully paid. We should find the child
@@ -2796,6 +2811,10 @@ class BatchOrder(BaseModel):
         """
         if self.uses_purchase_order:
             return self.quote.has_received_purchase_order
+
+        # Case where batch order is free no matter the payment method used
+        if self.is_free:
+            return True
 
         child_invoice = self.invoices.filter(
             batch_order=self, parent=self.main_invoice, total=0
@@ -2941,8 +2960,8 @@ class BatchOrder(BaseModel):
         return (
             self.uses_purchase_order
             and self.has_quote
+            and self.quote.has_total
             and self.quote.is_signed_by_organization
-            and self.total
             and not self.quote.has_received_purchase_order
         )
 

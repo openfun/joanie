@@ -236,6 +236,8 @@ class Quote(BaseModel):
         no discount applicable. Otherwise, when the total is not set, this comparison should
         return False.
         """
+        if self.context and self.batch_order.total == 0:
+            return self.batch_order.is_free
         return self.batch_order.total > 0
 
     @property
@@ -246,15 +248,17 @@ class Quote(BaseModel):
         """
         return self.is_signed_by_organization and self.has_purchase_order
 
-    def update_context(self, batch_order_created_on_date=False):
+    def update_context(self, batch_order_created_on_date=False, is_free=False):
         """
         Update the context of the quote once the total of the related batch order
         is set. Otherwise, if the total is not yet set, it raises an error.
         """
-        if not self.has_total:
+        if not is_free and not self.has_total:
             raise ValidationError("Quote's context cannot be updated.")
         self.context = quote_utility.generate_document_context(
-            self.batch_order.relation.product.quote_definition, self.batch_order
+            self.batch_order.relation.product.quote_definition,
+            self.batch_order,
+            is_free,
         )
         if batch_order_created_on_date:
             self.context["quote"]["issued_on"] = formats.date_format(

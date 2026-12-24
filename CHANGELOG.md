@@ -8,6 +8,10 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Changed
+
+- Allow creation of free batch order in client and admin API
+
 ### Security
 
 - Upgrade Node.js to 24.22.1 to fix a security vulnerability

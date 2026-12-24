@@ -744,6 +744,25 @@ class BatchOrderModelsTestCase(LoggingTestCase):
 
         self.assertTrue(batch_order.is_paid)
 
+    def test_models_batch_order_is_paid_when_batch_order_is_voluntarily_free(self):
+        """
+        The property `is_paid` should return True when the batch order is free.
+        """
+        for payment_method, _ in enums.BATCH_ORDER_PAYMENT_METHOD_CHOICES:
+            with self.subTest(payment_method=payment_method):
+                batch_order = factories.BatchOrderFactory(
+                    state=enums.BATCH_ORDER_STATE_QUOTED, payment_method=payment_method
+                )
+                batch_order.freeze_total("0", is_free=True)
+                if payment_method in [
+                    enums.BATCH_ORDER_WITH_CARD_PAYMENT,
+                    enums.BATCH_ORDER_WITH_BANK_TRANSFER,
+                ]:
+                    self.assertTrue(batch_order.is_paid)
+                else:  # with purchase order
+                    batch_order.quote.tag_has_purchase_order("ABC")
+                    self.assertTrue(batch_order.is_paid)
+
     def test_models_batch_order_when_product_has_no_quote_definition(self):
         """
         When the product has not quote definition, it should not be possible to create
@@ -926,6 +945,21 @@ class BatchOrderModelsTestCase(LoggingTestCase):
         )
 
         self.assertFalse(batch_order.can_confirm_purchase_order())
+
+    def test_models_batch_order_freeze_total_with_bank_transfer_method_total_amount_0(
+        self,
+    ):
+        """
+        When the batch order uses bank transfer payment method and the total of the
+        order is 0, the method `can_submit_for_signature` should return True
+        """
+        batch_order = factories.BatchOrderFactory(
+            state=enums.BATCH_ORDER_STATE_QUOTED,
+            payment_method=enums.BATCH_ORDER_WITH_BANK_TRANSFER,
+        )
+        batch_order.freeze_total("0.00", is_free=True)
+
+        self.assertTrue(batch_order.can_submit_for_signature())
 
     def test_models_batch_order_can_confirm_bank_transfer_with_bank_transfer_method(
         self,
@@ -1419,3 +1453,33 @@ class BatchOrderModelsTestCase(LoggingTestCase):
 
         # There should only be 1 seat taken
         self.assertEqual(batch_order.seats_owned, 1)
+
+    def test_models_batch_order_is_free_property(self):
+        """
+        The property `is_free` should return whether a batch order is voluntarily free or not.
+        """
+        # Cases where the price is voluntarily free
+        for payment_method, _ in enums.BATCH_ORDER_PAYMENT_METHOD_CHOICES:
+            for value in ["0", "0.00"]:
+                with self.subTest(payment_method=payment_method, value=value):
+                    batch_order = factories.BatchOrderFactory(
+                        nb_seats=1,
+                        payment_method=payment_method,
+                        state=enums.BATCH_ORDER_STATE_QUOTED,
+                    )
+                    batch_order.freeze_total(value, is_free=True)
+
+                    self.assertTrue(batch_order.is_free)
+
+        # Cases where the price is not free of a simple batch order
+        for payment_method, _ in enums.BATCH_ORDER_PAYMENT_METHOD_CHOICES:
+            for value in ["0.01", "1"]:
+                with self.subTest(payment_method=payment_method, value=value):
+                    batch_order = factories.BatchOrderFactory(
+                        nb_seats=1,
+                        payment_method=payment_method,
+                        state=enums.BATCH_ORDER_STATE_QUOTED,
+                    )
+                    batch_order.freeze_total(value)
+
+                    self.assertFalse(batch_order.is_free)

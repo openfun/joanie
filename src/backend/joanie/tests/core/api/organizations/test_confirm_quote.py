@@ -293,6 +293,75 @@ class OrganizationApiConfirmQuoteTest(BaseAPITestCase):
             {"detail": "Quote is already signed, and total is frozen."}, response.json()
         )
 
+    def test_api_organization_confirm_quote_authenticated_not_a_positive_number(self):
+        """
+        Authenticated user with owner role in his organization should not be able to
+        confirm the quote when the total amount is not a number.
+        """
+        batch_order = factories.BatchOrderFactory(
+            nb_seats=1,
+            state=enums.BATCH_ORDER_STATE_ASSIGNED,
+            payment_method=enums.BATCH_ORDER_WITH_BANK_TRANSFER,
+        )
+        access = factories.UserOrganizationAccessFactory(
+            organization=batch_order.organization, role=enums.OWNER
+        )
+        token = self.generate_token_from_user(access.user)
+
+        for value in ["NaN", "-1", "-100", "abcde", "free"]:
+            response = self.client.patch(
+                f"/api/v1.0/organizations/{batch_order.organization.id}/confirm-quote/",
+                data={
+                    "quote_id": str(batch_order.quote.id),
+                    "total": value,
+                },
+                HTTP_AUTHORIZATION=f"Bearer {token}",
+                content_type="application/json",
+            )
+
+            self.assertStatusCodeEqual(response, HTTPStatus.BAD_REQUEST)
+            self.assertEqual(
+                {"detail": "Total must be a positive number or zero."}, response.json()
+            )
+
+    def test_api_organization_confirm_quote_authenticated_total_amount_is_zero(self):
+        """
+        Authenticated user with owner role in his organization should be able to
+        confirm the quote when the total amount is 0.
+        """
+        for value in [0, "0", "0.00"]:
+            with self.subTest(value=value):
+                batch_order = factories.BatchOrderFactory(
+                    nb_seats=1,
+                    state=enums.BATCH_ORDER_STATE_ASSIGNED,
+                    payment_method=enums.BATCH_ORDER_WITH_BANK_TRANSFER,
+                )
+                access = factories.UserOrganizationAccessFactory(
+                    organization=batch_order.organization, role=enums.OWNER
+                )
+                token = self.generate_token_from_user(access.user)
+
+                response = self.client.patch(
+                    f"/api/v1.0/organizations/{batch_order.organization.id}/confirm-quote/",
+                    data={
+                        "quote_id": str(batch_order.quote.id),
+                        "total": value,
+                    },
+                    HTTP_AUTHORIZATION=f"Bearer {token}",
+                    content_type="application/json",
+                )
+
+                self.assertStatusCodeEqual(response, HTTPStatus.OK)
+
+                batch_order.refresh_from_db()
+                main_invoice = batch_order.main_invoice
+
+                self.assertEqual(
+                    "0.00", batch_order.quote.context["batch_order"]["total"]
+                )
+                self.assertEqual(Decimal("0.00"), batch_order.total)
+                self.assertEqual(Decimal("0.00"), main_invoice.total)
+
     def test_api_organization_confirm_quote_authenticated(self):
         """
         Authenticated user with owner role in his organization should be able to confirm a quote

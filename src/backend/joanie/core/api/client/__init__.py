@@ -7,6 +7,7 @@ Client API endpoints
 import io
 import logging
 import uuid
+from decimal import Decimal, InvalidOperation
 from http import HTTPStatus
 
 from django.core.exceptions import ValidationError
@@ -1359,9 +1360,20 @@ class OrganizationViewSet(
         quote_id = request.data.get("quote_id")
         total = request.data.get("total")
 
-        if not total:
+        if total is None or total == "":
             return Response(
                 {"detail": _("Missing total value. It's required.")},
+                status=HTTPStatus.BAD_REQUEST,
+            )
+
+        try:
+            total = Decimal(str(total))
+        except InvalidOperation:
+            total = None
+
+        if total is None or not total.is_finite() or total < 0:
+            return Response(
+                {"detail": _("Total must be a positive number or zero.")},
                 status=HTTPStatus.BAD_REQUEST,
             )
 
@@ -1385,7 +1397,8 @@ class OrganizationViewSet(
                 status=HTTPStatus.UNPROCESSABLE_ENTITY,
             )
 
-        batch_order.freeze_total(total)
+        is_free = total == 0
+        batch_order.freeze_total(total, is_free)
 
         return Response(status=HTTPStatus.OK)
 

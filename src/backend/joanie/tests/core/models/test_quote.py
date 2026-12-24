@@ -165,15 +165,42 @@ class QuoteModelsTestCase(LoggingTestCase):
 
         self.assertFalse(quote.has_total)
 
-        quote.batch_order.freeze_total("123.45")
+        quote.batch_order.freeze_total("123.45", is_free=False)
 
         self.assertTrue(quote.has_total)
+
+    def test_models_quote_property_has_total_on_free_batch_order(self):
+        """
+        When the batch order is free, unless the state is in draft and canceled, it should
+        be considered has having a total when it's set to "0.00" in the context
+        """
+        for state, _ in enums.BATCH_ORDER_STATE_CHOICES:
+            for payment_method, _ in enums.BATCH_ORDER_PAYMENT_METHOD_CHOICES:
+                with self.subTest(state=state, payment_method=payment_method):
+                    if state in [
+                        enums.BATCH_ORDER_STATE_DRAFT,
+                        enums.BATCH_ORDER_STATE_CANCELED,
+                    ]:
+                        continue
+                    batch_order = BatchOrderFactory(
+                        state=state, payment_method=payment_method
+                    )
+                    batch_order.freeze_total(0, is_free=True)
+                    self.assertTrue(batch_order.quote.has_total)
 
     def test_models_quote_update_context(self):
         """
         When the quote's batch order has a total, the context should be update with the total
         value. Otherwise, when the total is not set, the actual context should be returned.
         """
+        free_batch_order = BatchOrderFactory(state=enums.BATCH_ORDER_STATE_ASSIGNED)
+
+        free_batch_order.freeze_total("0", is_free=True)
+
+        self.assertEqual(
+            free_batch_order.quote.context.get("batch_order").get("total"), "0.00"
+        )
+
         batch_order = BatchOrderFactory(state=enums.BATCH_ORDER_STATE_QUOTED)
 
         with self.assertRaises(ValidationError) as context:

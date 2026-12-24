@@ -188,7 +188,7 @@ def prepare_customer_context(batch_order):
     }
 
 
-def generate_document_context(quote_definition=None, batch_order=None):
+def generate_document_context(quote_definition=None, batch_order=None, is_free=False):
     """Generate quote document context"""
     language_code = (
         quote_definition.language if quote_definition else settings.LANGUAGE_CODE
@@ -220,7 +220,7 @@ def generate_document_context(quote_definition=None, batch_order=None):
                 "batch_order": {
                     "nb_seats": batch_order.nb_seats,
                     "total": str(batch_order.total)
-                    if batch_order.quote.has_total
+                    if is_free or batch_order.quote.has_total
                     else "",
                 },
                 "course": prepare_course_context(
